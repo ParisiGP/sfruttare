@@ -38,6 +38,7 @@ const statusLabel: Record<ProdutoStatus, string> = {
   DISPONIVEL: "Disponivel",
   RESERVADO: "Reservado",
   VENDIDO: "Vendido",
+  INATIVO: "Inativo",
 };
 
 /** "Em estoque", "A repassar · R$ 19,96", "A repassar · sem %", "Repassado em 12/10". */
@@ -487,6 +488,15 @@ export function ProdutoCard({
                 </p>
               )}
 
+              {produto.localEstoque && (
+                <p className={styles.brand}>
+                  <span className={styles.brandLabel}>
+                    Local:
+                  </span>{" "}
+                  {produto.localEstoque}
+                </p>
+              )}
+
               {produto.descricao && (
                 <p className={styles.description}>
                   <span className={styles.descriptionLabel}>
@@ -545,6 +555,9 @@ export function ProdutoCard({
               </option>
               <option value="VENDIDO">
                 Vendido
+              </option>
+              <option value="INATIVO">
+                Inativo (fora da loja)
               </option>
             </select>
 

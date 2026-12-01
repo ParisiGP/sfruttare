@@ -84,7 +84,8 @@ function getStatus(
 
   if (
     status === "RESERVADO" ||
-    status === "VENDIDO"
+    status === "VENDIDO" ||
+    status === "INATIVO"
   ) {
     return status;
   }
@@ -276,6 +277,14 @@ async function buildProdutoPayload(
     composicao: getText(
       formData,
       "composicao"
+    ),
+    medidas: getText(
+      formData,
+      "medidas"
+    ),
+    localEstoque: getText(
+      formData,
+      "localEstoque"
     ),
     pesoGramas: getOptionalNumber(
       formData,

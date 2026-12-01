@@ -1,16 +1,37 @@
-import { VitrineAbaService } from "@/modules/vitrineAba/vitrineAba.service";
-import { VitrineTabs } from "@/components/store/VitrineTabs/VitrineTabs";
+import type { Metadata } from "next";
 
-export default async function PecasPage() {
-  const vitrineAbaService =
-    new VitrineAbaService();
+import { Catalogo } from "@/components/store/Catalogo/Catalogo";
+import { lerFiltrosCatalogo } from "@/modules/produto/catalogo/catalogo.filtros";
+import { CatalogoService } from "@/modules/produto/catalogo/catalogo.service";
 
-  const abas =
-    await vitrineAbaService.listarAbasPublicas();
+export const metadata: Metadata = {
+  title: "Roupas e Acessórios Seminovos",
+  description:
+    "Acervo da Sfruttare Brechó: roupas femininas, bolsas, sapatos e acessórios novos e seminovos. Filtre por categoria, tamanho, preço e condição.",
+};
+
+type PecasPageProps = {
+  searchParams: Promise<
+    Record<string, string | string[] | undefined>
+  >;
+};
+
+export default async function PecasPage({
+  searchParams,
+}: PecasPageProps) {
+  const filtros = lerFiltrosCatalogo(
+    await searchParams
+  );
+
+  const resultado =
+    await new CatalogoService().listar(filtros);
 
   return (
     <main>
-      <VitrineTabs abas={abas} />
+      <Catalogo
+        filtros={filtros}
+        resultado={resultado}
+      />
     </main>
   );
 }

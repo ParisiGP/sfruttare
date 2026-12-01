@@ -20,7 +20,8 @@ export type ProdutoTipo = (typeof ProdutoTipo)[keyof typeof ProdutoTipo]
 export const ProdutoStatus = {
   DISPONIVEL: 'DISPONIVEL',
   RESERVADO: 'RESERVADO',
-  VENDIDO: 'VENDIDO'
+  VENDIDO: 'VENDIDO',
+  INATIVO: 'INATIVO'
 } as const
 
 export type ProdutoStatus = (typeof ProdutoStatus)[keyof typeof ProdutoStatus]

@@ -42,6 +42,7 @@ export type CheckoutSessaoMinAggregateOutputType = {
   mpPreferenceId: string | null
   status: string | null
   pedidoId: string | null
+  expiraEm: Date | null
   createdAt: Date | null
 }
 
@@ -53,6 +54,7 @@ export type CheckoutSessaoMaxAggregateOutputType = {
   mpPreferenceId: string | null
   status: string | null
   pedidoId: string | null
+  expiraEm: Date | null
   createdAt: Date | null
 }
 
@@ -64,6 +66,7 @@ export type CheckoutSessaoCountAggregateOutputType = {
   mpPreferenceId: number
   status: number
   pedidoId: number
+  expiraEm: number
   createdAt: number
   _all: number
 }
@@ -85,6 +88,7 @@ export type CheckoutSessaoMinAggregateInputType = {
   mpPreferenceId?: true
   status?: true
   pedidoId?: true
+  expiraEm?: true
   createdAt?: true
 }
 
@@ -96,6 +100,7 @@ export type CheckoutSessaoMaxAggregateInputType = {
   mpPreferenceId?: true
   status?: true
   pedidoId?: true
+  expiraEm?: true
   createdAt?: true
 }
 
@@ -107,6 +112,7 @@ export type CheckoutSessaoCountAggregateInputType = {
   mpPreferenceId?: true
   status?: true
   pedidoId?: true
+  expiraEm?: true
   createdAt?: true
   _all?: true
 }
@@ -205,6 +211,7 @@ export type CheckoutSessaoGroupByOutputType = {
   mpPreferenceId: string
   status: string
   pedidoId: string | null
+  expiraEm: Date | null
   createdAt: Date
   _count: CheckoutSessaoCountAggregateOutputType | null
   _avg: CheckoutSessaoAvgAggregateOutputType | null
@@ -239,9 +246,11 @@ export type CheckoutSessaoWhereInput = {
   mpPreferenceId?: Prisma.StringFilter<"CheckoutSessao"> | string
   status?: Prisma.StringFilter<"CheckoutSessao"> | string
   pedidoId?: Prisma.StringNullableFilter<"CheckoutSessao"> | string | null
+  expiraEm?: Prisma.DateTimeNullableFilter<"CheckoutSessao"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"CheckoutSessao"> | Date | string
   usuario?: Prisma.XOR<Prisma.UsuarioScalarRelationFilter, Prisma.UsuarioWhereInput>
   endereco?: Prisma.XOR<Prisma.EnderecoScalarRelationFilter, Prisma.EnderecoWhereInput>
+  itens?: Prisma.CheckoutSessaoItemListRelationFilter
 }
 
 export type CheckoutSessaoOrderByWithRelationInput = {
@@ -252,9 +261,11 @@ export type CheckoutSessaoOrderByWithRelationInput = {
   mpPreferenceId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   pedidoId?: Prisma.SortOrderInput | Prisma.SortOrder
+  expiraEm?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   usuario?: Prisma.UsuarioOrderByWithRelationInput
   endereco?: Prisma.EnderecoOrderByWithRelationInput
+  itens?: Prisma.CheckoutSessaoItemOrderByRelationAggregateInput
 }
 
 export type CheckoutSessaoWhereUniqueInput = Prisma.AtLeast<{
@@ -268,9 +279,11 @@ export type CheckoutSessaoWhereUniqueInput = Prisma.AtLeast<{
   frete?: Prisma.DecimalFilter<"CheckoutSessao"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   status?: Prisma.StringFilter<"CheckoutSessao"> | string
   pedidoId?: Prisma.StringNullableFilter<"CheckoutSessao"> | string | null
+  expiraEm?: Prisma.DateTimeNullableFilter<"CheckoutSessao"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"CheckoutSessao"> | Date | string
   usuario?: Prisma.XOR<Prisma.UsuarioScalarRelationFilter, Prisma.UsuarioWhereInput>
   endereco?: Prisma.XOR<Prisma.EnderecoScalarRelationFilter, Prisma.EnderecoWhereInput>
+  itens?: Prisma.CheckoutSessaoItemListRelationFilter
 }, "id" | "mpPreferenceId">
 
 export type CheckoutSessaoOrderByWithAggregationInput = {
@@ -281,6 +294,7 @@ export type CheckoutSessaoOrderByWithAggregationInput = {
   mpPreferenceId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   pedidoId?: Prisma.SortOrderInput | Prisma.SortOrder
+  expiraEm?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.CheckoutSessaoCountOrderByAggregateInput
   _avg?: Prisma.CheckoutSessaoAvgOrderByAggregateInput
@@ -300,6 +314,7 @@ export type CheckoutSessaoScalarWhereWithAggregatesInput = {
   mpPreferenceId?: Prisma.StringWithAggregatesFilter<"CheckoutSessao"> | string
   status?: Prisma.StringWithAggregatesFilter<"CheckoutSessao"> | string
   pedidoId?: Prisma.StringNullableWithAggregatesFilter<"CheckoutSessao"> | string | null
+  expiraEm?: Prisma.DateTimeNullableWithAggregatesFilter<"CheckoutSessao"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"CheckoutSessao"> | Date | string
 }
 
@@ -309,9 +324,11 @@ export type CheckoutSessaoCreateInput = {
   mpPreferenceId: string
   status?: string
   pedidoId?: string | null
+  expiraEm?: Date | string | null
   createdAt?: Date | string
   usuario: Prisma.UsuarioCreateNestedOneWithoutCheckoutSessoesInput
   endereco: Prisma.EnderecoCreateNestedOneWithoutCheckoutSessoesInput
+  itens?: Prisma.CheckoutSessaoItemCreateNestedManyWithoutCheckoutSessaoInput
 }
 
 export type CheckoutSessaoUncheckedCreateInput = {
@@ -322,7 +339,9 @@ export type CheckoutSessaoUncheckedCreateInput = {
   mpPreferenceId: string
   status?: string
   pedidoId?: string | null
+  expiraEm?: Date | string | null
   createdAt?: Date | string
+  itens?: Prisma.CheckoutSessaoItemUncheckedCreateNestedManyWithoutCheckoutSessaoInput
 }
 
 export type CheckoutSessaoUpdateInput = {
@@ -331,9 +350,11 @@ export type CheckoutSessaoUpdateInput = {
   mpPreferenceId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   pedidoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiraEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.UsuarioUpdateOneRequiredWithoutCheckoutSessoesNestedInput
   endereco?: Prisma.EnderecoUpdateOneRequiredWithoutCheckoutSessoesNestedInput
+  itens?: Prisma.CheckoutSessaoItemUpdateManyWithoutCheckoutSessaoNestedInput
 }
 
 export type CheckoutSessaoUncheckedUpdateInput = {
@@ -344,7 +365,9 @@ export type CheckoutSessaoUncheckedUpdateInput = {
   mpPreferenceId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   pedidoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiraEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  itens?: Prisma.CheckoutSessaoItemUncheckedUpdateManyWithoutCheckoutSessaoNestedInput
 }
 
 export type CheckoutSessaoCreateManyInput = {
@@ -355,6 +378,7 @@ export type CheckoutSessaoCreateManyInput = {
   mpPreferenceId: string
   status?: string
   pedidoId?: string | null
+  expiraEm?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -364,6 +388,7 @@ export type CheckoutSessaoUpdateManyMutationInput = {
   mpPreferenceId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   pedidoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiraEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -375,6 +400,7 @@ export type CheckoutSessaoUncheckedUpdateManyInput = {
   mpPreferenceId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   pedidoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiraEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -396,6 +422,7 @@ export type CheckoutSessaoCountOrderByAggregateInput = {
   mpPreferenceId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   pedidoId?: Prisma.SortOrder
+  expiraEm?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -411,6 +438,7 @@ export type CheckoutSessaoMaxOrderByAggregateInput = {
   mpPreferenceId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   pedidoId?: Prisma.SortOrder
+  expiraEm?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -422,11 +450,17 @@ export type CheckoutSessaoMinOrderByAggregateInput = {
   mpPreferenceId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   pedidoId?: Prisma.SortOrder
+  expiraEm?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type CheckoutSessaoSumOrderByAggregateInput = {
   frete?: Prisma.SortOrder
+}
+
+export type CheckoutSessaoScalarRelationFilter = {
+  is?: Prisma.CheckoutSessaoWhereInput
+  isNot?: Prisma.CheckoutSessaoWhereInput
 }
 
 export type CheckoutSessaoCreateNestedManyWithoutUsuarioInput = {
@@ -513,14 +547,30 @@ export type CheckoutSessaoUncheckedUpdateManyWithoutEnderecoNestedInput = {
   deleteMany?: Prisma.CheckoutSessaoScalarWhereInput | Prisma.CheckoutSessaoScalarWhereInput[]
 }
 
+export type CheckoutSessaoCreateNestedOneWithoutItensInput = {
+  create?: Prisma.XOR<Prisma.CheckoutSessaoCreateWithoutItensInput, Prisma.CheckoutSessaoUncheckedCreateWithoutItensInput>
+  connectOrCreate?: Prisma.CheckoutSessaoCreateOrConnectWithoutItensInput
+  connect?: Prisma.CheckoutSessaoWhereUniqueInput
+}
+
+export type CheckoutSessaoUpdateOneRequiredWithoutItensNestedInput = {
+  create?: Prisma.XOR<Prisma.CheckoutSessaoCreateWithoutItensInput, Prisma.CheckoutSessaoUncheckedCreateWithoutItensInput>
+  connectOrCreate?: Prisma.CheckoutSessaoCreateOrConnectWithoutItensInput
+  upsert?: Prisma.CheckoutSessaoUpsertWithoutItensInput
+  connect?: Prisma.CheckoutSessaoWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CheckoutSessaoUpdateToOneWithWhereWithoutItensInput, Prisma.CheckoutSessaoUpdateWithoutItensInput>, Prisma.CheckoutSessaoUncheckedUpdateWithoutItensInput>
+}
+
 export type CheckoutSessaoCreateWithoutUsuarioInput = {
   id?: string
   frete: runtime.Decimal | runtime.DecimalJsLike | number | string
   mpPreferenceId: string
   status?: string
   pedidoId?: string | null
+  expiraEm?: Date | string | null
   createdAt?: Date | string
   endereco: Prisma.EnderecoCreateNestedOneWithoutCheckoutSessoesInput
+  itens?: Prisma.CheckoutSessaoItemCreateNestedManyWithoutCheckoutSessaoInput
 }
 
 export type CheckoutSessaoUncheckedCreateWithoutUsuarioInput = {
@@ -530,7 +580,9 @@ export type CheckoutSessaoUncheckedCreateWithoutUsuarioInput = {
   mpPreferenceId: string
   status?: string
   pedidoId?: string | null
+  expiraEm?: Date | string | null
   createdAt?: Date | string
+  itens?: Prisma.CheckoutSessaoItemUncheckedCreateNestedManyWithoutCheckoutSessaoInput
 }
 
 export type CheckoutSessaoCreateOrConnectWithoutUsuarioInput = {
@@ -570,6 +622,7 @@ export type CheckoutSessaoScalarWhereInput = {
   mpPreferenceId?: Prisma.StringFilter<"CheckoutSessao"> | string
   status?: Prisma.StringFilter<"CheckoutSessao"> | string
   pedidoId?: Prisma.StringNullableFilter<"CheckoutSessao"> | string | null
+  expiraEm?: Prisma.DateTimeNullableFilter<"CheckoutSessao"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"CheckoutSessao"> | Date | string
 }
 
@@ -579,8 +632,10 @@ export type CheckoutSessaoCreateWithoutEnderecoInput = {
   mpPreferenceId: string
   status?: string
   pedidoId?: string | null
+  expiraEm?: Date | string | null
   createdAt?: Date | string
   usuario: Prisma.UsuarioCreateNestedOneWithoutCheckoutSessoesInput
+  itens?: Prisma.CheckoutSessaoItemCreateNestedManyWithoutCheckoutSessaoInput
 }
 
 export type CheckoutSessaoUncheckedCreateWithoutEnderecoInput = {
@@ -590,7 +645,9 @@ export type CheckoutSessaoUncheckedCreateWithoutEnderecoInput = {
   mpPreferenceId: string
   status?: string
   pedidoId?: string | null
+  expiraEm?: Date | string | null
   createdAt?: Date | string
+  itens?: Prisma.CheckoutSessaoItemUncheckedCreateNestedManyWithoutCheckoutSessaoInput
 }
 
 export type CheckoutSessaoCreateOrConnectWithoutEnderecoInput = {
@@ -619,6 +676,70 @@ export type CheckoutSessaoUpdateManyWithWhereWithoutEnderecoInput = {
   data: Prisma.XOR<Prisma.CheckoutSessaoUpdateManyMutationInput, Prisma.CheckoutSessaoUncheckedUpdateManyWithoutEnderecoInput>
 }
 
+export type CheckoutSessaoCreateWithoutItensInput = {
+  id?: string
+  frete: runtime.Decimal | runtime.DecimalJsLike | number | string
+  mpPreferenceId: string
+  status?: string
+  pedidoId?: string | null
+  expiraEm?: Date | string | null
+  createdAt?: Date | string
+  usuario: Prisma.UsuarioCreateNestedOneWithoutCheckoutSessoesInput
+  endereco: Prisma.EnderecoCreateNestedOneWithoutCheckoutSessoesInput
+}
+
+export type CheckoutSessaoUncheckedCreateWithoutItensInput = {
+  id?: string
+  usuarioId: string
+  enderecoId: string
+  frete: runtime.Decimal | runtime.DecimalJsLike | number | string
+  mpPreferenceId: string
+  status?: string
+  pedidoId?: string | null
+  expiraEm?: Date | string | null
+  createdAt?: Date | string
+}
+
+export type CheckoutSessaoCreateOrConnectWithoutItensInput = {
+  where: Prisma.CheckoutSessaoWhereUniqueInput
+  create: Prisma.XOR<Prisma.CheckoutSessaoCreateWithoutItensInput, Prisma.CheckoutSessaoUncheckedCreateWithoutItensInput>
+}
+
+export type CheckoutSessaoUpsertWithoutItensInput = {
+  update: Prisma.XOR<Prisma.CheckoutSessaoUpdateWithoutItensInput, Prisma.CheckoutSessaoUncheckedUpdateWithoutItensInput>
+  create: Prisma.XOR<Prisma.CheckoutSessaoCreateWithoutItensInput, Prisma.CheckoutSessaoUncheckedCreateWithoutItensInput>
+  where?: Prisma.CheckoutSessaoWhereInput
+}
+
+export type CheckoutSessaoUpdateToOneWithWhereWithoutItensInput = {
+  where?: Prisma.CheckoutSessaoWhereInput
+  data: Prisma.XOR<Prisma.CheckoutSessaoUpdateWithoutItensInput, Prisma.CheckoutSessaoUncheckedUpdateWithoutItensInput>
+}
+
+export type CheckoutSessaoUpdateWithoutItensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  frete?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  mpPreferenceId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  pedidoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiraEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.UsuarioUpdateOneRequiredWithoutCheckoutSessoesNestedInput
+  endereco?: Prisma.EnderecoUpdateOneRequiredWithoutCheckoutSessoesNestedInput
+}
+
+export type CheckoutSessaoUncheckedUpdateWithoutItensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  usuarioId?: Prisma.StringFieldUpdateOperationsInput | string
+  enderecoId?: Prisma.StringFieldUpdateOperationsInput | string
+  frete?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  mpPreferenceId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  pedidoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiraEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type CheckoutSessaoCreateManyUsuarioInput = {
   id?: string
   enderecoId: string
@@ -626,6 +747,7 @@ export type CheckoutSessaoCreateManyUsuarioInput = {
   mpPreferenceId: string
   status?: string
   pedidoId?: string | null
+  expiraEm?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -635,8 +757,10 @@ export type CheckoutSessaoUpdateWithoutUsuarioInput = {
   mpPreferenceId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   pedidoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiraEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endereco?: Prisma.EnderecoUpdateOneRequiredWithoutCheckoutSessoesNestedInput
+  itens?: Prisma.CheckoutSessaoItemUpdateManyWithoutCheckoutSessaoNestedInput
 }
 
 export type CheckoutSessaoUncheckedUpdateWithoutUsuarioInput = {
@@ -646,7 +770,9 @@ export type CheckoutSessaoUncheckedUpdateWithoutUsuarioInput = {
   mpPreferenceId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   pedidoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiraEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  itens?: Prisma.CheckoutSessaoItemUncheckedUpdateManyWithoutCheckoutSessaoNestedInput
 }
 
 export type CheckoutSessaoUncheckedUpdateManyWithoutUsuarioInput = {
@@ -656,6 +782,7 @@ export type CheckoutSessaoUncheckedUpdateManyWithoutUsuarioInput = {
   mpPreferenceId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   pedidoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiraEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -666,6 +793,7 @@ export type CheckoutSessaoCreateManyEnderecoInput = {
   mpPreferenceId: string
   status?: string
   pedidoId?: string | null
+  expiraEm?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -675,8 +803,10 @@ export type CheckoutSessaoUpdateWithoutEnderecoInput = {
   mpPreferenceId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   pedidoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiraEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.UsuarioUpdateOneRequiredWithoutCheckoutSessoesNestedInput
+  itens?: Prisma.CheckoutSessaoItemUpdateManyWithoutCheckoutSessaoNestedInput
 }
 
 export type CheckoutSessaoUncheckedUpdateWithoutEnderecoInput = {
@@ -686,7 +816,9 @@ export type CheckoutSessaoUncheckedUpdateWithoutEnderecoInput = {
   mpPreferenceId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   pedidoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiraEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  itens?: Prisma.CheckoutSessaoItemUncheckedUpdateManyWithoutCheckoutSessaoNestedInput
 }
 
 export type CheckoutSessaoUncheckedUpdateManyWithoutEnderecoInput = {
@@ -696,9 +828,39 @@ export type CheckoutSessaoUncheckedUpdateManyWithoutEnderecoInput = {
   mpPreferenceId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   pedidoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiraEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type CheckoutSessaoCountOutputType
+ */
+
+export type CheckoutSessaoCountOutputType = {
+  itens: number
+}
+
+export type CheckoutSessaoCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  itens?: boolean | CheckoutSessaoCountOutputTypeCountItensArgs
+}
+
+/**
+ * CheckoutSessaoCountOutputType without action
+ */
+export type CheckoutSessaoCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CheckoutSessaoCountOutputType
+   */
+  select?: Prisma.CheckoutSessaoCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * CheckoutSessaoCountOutputType without action
+ */
+export type CheckoutSessaoCountOutputTypeCountItensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CheckoutSessaoItemWhereInput
+}
 
 
 export type CheckoutSessaoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -709,9 +871,12 @@ export type CheckoutSessaoSelect<ExtArgs extends runtime.Types.Extensions.Intern
   mpPreferenceId?: boolean
   status?: boolean
   pedidoId?: boolean
+  expiraEm?: boolean
   createdAt?: boolean
   usuario?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
   endereco?: boolean | Prisma.EnderecoDefaultArgs<ExtArgs>
+  itens?: boolean | Prisma.CheckoutSessao$itensArgs<ExtArgs>
+  _count?: boolean | Prisma.CheckoutSessaoCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["checkoutSessao"]>
 
 export type CheckoutSessaoSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -722,6 +887,7 @@ export type CheckoutSessaoSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   mpPreferenceId?: boolean
   status?: boolean
   pedidoId?: boolean
+  expiraEm?: boolean
   createdAt?: boolean
   usuario?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
   endereco?: boolean | Prisma.EnderecoDefaultArgs<ExtArgs>
@@ -735,6 +901,7 @@ export type CheckoutSessaoSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   mpPreferenceId?: boolean
   status?: boolean
   pedidoId?: boolean
+  expiraEm?: boolean
   createdAt?: boolean
   usuario?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
   endereco?: boolean | Prisma.EnderecoDefaultArgs<ExtArgs>
@@ -748,13 +915,16 @@ export type CheckoutSessaoSelectScalar = {
   mpPreferenceId?: boolean
   status?: boolean
   pedidoId?: boolean
+  expiraEm?: boolean
   createdAt?: boolean
 }
 
-export type CheckoutSessaoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "usuarioId" | "enderecoId" | "frete" | "mpPreferenceId" | "status" | "pedidoId" | "createdAt", ExtArgs["result"]["checkoutSessao"]>
+export type CheckoutSessaoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "usuarioId" | "enderecoId" | "frete" | "mpPreferenceId" | "status" | "pedidoId" | "expiraEm" | "createdAt", ExtArgs["result"]["checkoutSessao"]>
 export type CheckoutSessaoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   usuario?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
   endereco?: boolean | Prisma.EnderecoDefaultArgs<ExtArgs>
+  itens?: boolean | Prisma.CheckoutSessao$itensArgs<ExtArgs>
+  _count?: boolean | Prisma.CheckoutSessaoCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CheckoutSessaoIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   usuario?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
@@ -770,6 +940,7 @@ export type $CheckoutSessaoPayload<ExtArgs extends runtime.Types.Extensions.Inte
   objects: {
     usuario: Prisma.$UsuarioPayload<ExtArgs>
     endereco: Prisma.$EnderecoPayload<ExtArgs>
+    itens: Prisma.$CheckoutSessaoItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -779,6 +950,7 @@ export type $CheckoutSessaoPayload<ExtArgs extends runtime.Types.Extensions.Inte
     mpPreferenceId: string
     status: string
     pedidoId: string | null
+    expiraEm: Date | null
     createdAt: Date
   }, ExtArgs["result"]["checkoutSessao"]>
   composites: {}
@@ -1176,6 +1348,7 @@ export interface Prisma__CheckoutSessaoClient<T, Null = never, ExtArgs extends r
   readonly [Symbol.toStringTag]: "PrismaPromise"
   usuario<T extends Prisma.UsuarioDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UsuarioDefaultArgs<ExtArgs>>): Prisma.Prisma__UsuarioClient<runtime.Types.Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   endereco<T extends Prisma.EnderecoDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EnderecoDefaultArgs<ExtArgs>>): Prisma.Prisma__EnderecoClient<runtime.Types.Result.GetResult<Prisma.$EnderecoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  itens<T extends Prisma.CheckoutSessao$itensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CheckoutSessao$itensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CheckoutSessaoItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1212,6 +1385,7 @@ export interface CheckoutSessaoFieldRefs {
   readonly mpPreferenceId: Prisma.FieldRef<"CheckoutSessao", 'String'>
   readonly status: Prisma.FieldRef<"CheckoutSessao", 'String'>
   readonly pedidoId: Prisma.FieldRef<"CheckoutSessao", 'String'>
+  readonly expiraEm: Prisma.FieldRef<"CheckoutSessao", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"CheckoutSessao", 'DateTime'>
 }
     
@@ -1611,6 +1785,30 @@ export type CheckoutSessaoDeleteManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many CheckoutSessaos to delete.
    */
   limit?: number
+}
+
+/**
+ * CheckoutSessao.itens
+ */
+export type CheckoutSessao$itensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CheckoutSessaoItem
+   */
+  select?: Prisma.CheckoutSessaoItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CheckoutSessaoItem
+   */
+  omit?: Prisma.CheckoutSessaoItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CheckoutSessaoItemInclude<ExtArgs> | null
+  where?: Prisma.CheckoutSessaoItemWhereInput
+  orderBy?: Prisma.CheckoutSessaoItemOrderByWithRelationInput | Prisma.CheckoutSessaoItemOrderByWithRelationInput[]
+  cursor?: Prisma.CheckoutSessaoItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CheckoutSessaoItemScalarFieldEnum | Prisma.CheckoutSessaoItemScalarFieldEnum[]
 }
 
 /**

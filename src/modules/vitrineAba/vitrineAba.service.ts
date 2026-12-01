@@ -1,3 +1,5 @@
+import { toProdutoVitrineResumo } from "@/modules/produto/produtoVitrine";
+
 import { VitrineAbaRepository } from "./vitrineAba.repository";
 import {
   vitrineAbaSchema,
@@ -42,27 +44,8 @@ export class VitrineAbaService {
         id: aba.id,
         nome: aba.nome,
         slug: aba.slug,
-        produtos: aba.produtos.map(
-          (vinculo) => ({
-            id: vinculo.produto.id,
-            nome: vinculo.produto.nome,
-            slug: vinculo.produto.slug,
-            referencia:
-              vinculo.produto.referencia ?? "",
-            preco: Number(vinculo.produto.preco),
-            categoria: {
-              nome: vinculo.produto.categoria.nome,
-            },
-            imagens: vinculo.produto.imagens.map(
-              (imagem) => ({
-                id: imagem.id,
-                url: imagem.url,
-                zoom: imagem.zoom,
-                offsetX: imagem.offsetX,
-                offsetY: imagem.offsetY,
-              })
-            ),
-          })
+        produtos: aba.produtos.map((vinculo) =>
+          toProdutoVitrineResumo(vinculo.produto)
         ),
       }));
   }

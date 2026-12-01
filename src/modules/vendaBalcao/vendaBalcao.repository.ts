@@ -51,6 +51,39 @@ export class VendaBalcaoRepository {
    */
   async create(data: VendaBalcaoWriteData) {
     return prisma.$transaction(async (tx) => {
+      // Peça que alguém está pagando pelo site não pode sair no balcão.
+      const emPagamentoOnline =
+        await tx.checkoutSessaoItem.findFirst({
+          where: {
+            produtoId: {
+              in: data.itens.map(
+                (item) => item.produtoId
+              ),
+            },
+            checkoutSessao: {
+              status: "PENDENTE",
+              expiraEm: {
+                gt: new Date(),
+              },
+            },
+          },
+          select: {
+            produtoId: true,
+          },
+        });
+
+      if (emPagamentoOnline) {
+        const item = data.itens.find(
+          (atual) =>
+            atual.produtoId ===
+            emPagamentoOnline.produtoId
+        );
+
+        throw new Error(
+          `A peça "${item?.nomeProduto ?? ""}" está reservada para um pagamento online em andamento. Tente de novo em alguns minutos.`
+        );
+      }
+
       for (const item of data.itens) {
         const resultado = await tx.produto.updateMany({
           where: {

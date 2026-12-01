@@ -765,16 +765,34 @@ export function BalcaoView({
                       )}
                     </span>
 
-                    {produto.status ===
-                      "RESERVADO" && (
+                    {produto.pagamentoOnlineAte ? (
                       <span
                         className={
                           styles.seloReservado
                         }
                       >
-                        Reservado para{" "}
-                        {produto.reservadoPara}
+                        Pagamento online em andamento
+                        (até{" "}
+                        {new Date(
+                          produto.pagamentoOnlineAte
+                        ).toLocaleTimeString("pt-BR", {
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })}
+                        )
                       </span>
+                    ) : (
+                      produto.status ===
+                        "RESERVADO" && (
+                        <span
+                          className={
+                            styles.seloReservado
+                          }
+                        >
+                          Reservado para{" "}
+                          {produto.reservadoPara}
+                        </span>
+                      )
                     )}
 
                     {reservandoEssa && (
@@ -881,14 +899,21 @@ export function BalcaoView({
                         className={
                           styles.adicionarButton
                         }
-                        disabled={jaNoCarrinho}
+                        disabled={
+                          jaNoCarrinho ||
+                          Boolean(
+                            produto.pagamentoOnlineAte
+                          )
+                        }
                         onClick={() =>
                           adicionarAoCarrinho(
                             produto
                           )
                         }
                       >
-                        {jaNoCarrinho
+                        {produto.pagamentoOnlineAte
+                          ? "Em pagamento"
+                          : jaNoCarrinho
                           ? "Adicionado"
                           : "Adicionar"}
                       </button>

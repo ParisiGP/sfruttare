@@ -289,6 +289,9 @@ export function ProdutosAdmin({
                 <option value="VENDIDO">
                   Vendido
                 </option>
+                <option value="INATIVO">
+                  Inativo
+                </option>
               </select>
             </label>
 

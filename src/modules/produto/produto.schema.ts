@@ -122,6 +122,18 @@ export const produtoSchema = z.object({
     .trim()
     .optional(),
 
+  medidas: z
+    .string()
+    .trim()
+    .max(300, "Medidas: use no máximo 300 caracteres")
+    .optional(),
+
+  localEstoque: z
+    .string()
+    .trim()
+    .max(60, "Local no estoque: use no máximo 60 caracteres")
+    .optional(),
+
   pesoGramas: campoNumericoOpcional(
     "Peso deve ser maior que zero"
   ),
@@ -150,6 +162,7 @@ export const produtoSchema = z.object({
       "DISPONIVEL",
       "RESERVADO",
       "VENDIDO",
+      "INATIVO",
     ])
     .default("DISPONIVEL"),
 
@@ -172,6 +185,7 @@ export const alterarStatusProdutoSchema =
       "DISPONIVEL",
       "RESERVADO",
       "VENDIDO",
+      "INATIVO",
     ]),
   });
 

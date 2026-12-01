@@ -1,5 +1,6 @@
 import { ProdutoRepository } from "@/modules/produto/produto.repository";
 import { ReservaRepository } from "@/modules/reserva/reserva.repository";
+import { CheckoutSessaoRepository } from "@/modules/pagamento/checkoutSessao.repository";
 import { converterPeriodo } from "@/lib/periodo";
 
 import { VendaBalcaoRepository } from "./vendaBalcao.repository";
@@ -37,7 +38,9 @@ export class VendaBalcaoService {
     private produtoRepository =
       new ProdutoRepository(),
     private reservaRepository =
-      new ReservaRepository()
+      new ReservaRepository(),
+    private checkoutSessaoRepository =
+      new CheckoutSessaoRepository()
   ) { }
 
   async buscarProdutosDisponiveis(
@@ -49,12 +52,25 @@ export class VendaBalcaoService {
       return [];
     }
 
+    // Reserva de pagamento online vencida volta a ficar livre antes.
+    await this.checkoutSessaoRepository.liberarExpiradas();
+
     const produtos =
       await this.produtoRepository.findDisponiveisParaBalcao(
         termo
       );
 
-    return produtos.map(paraProdutoBalcaoResumo);
+    const pagamentosOnline =
+      await this.checkoutSessaoRepository.findReservasOnlineAtivas(
+        produtos.map((produto) => produto.id)
+      );
+
+    return produtos.map((produto) =>
+      paraProdutoBalcaoResumo(
+        produto,
+        pagamentosOnline.get(produto.id) ?? null
+      )
+    );
   }
 
   /**

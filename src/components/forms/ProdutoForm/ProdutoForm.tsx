@@ -132,6 +132,10 @@ export function ProdutoForm({
         produto?.avarias ?? "",
       composicao:
         produto?.composicao ?? "",
+      medidas:
+        produto?.medidas ?? "",
+      localEstoque:
+        produto?.localEstoque ?? "",
     }));
 
   const [
@@ -490,7 +494,26 @@ export function ProdutoForm({
               <option value="VENDIDO">
                 Vendido
               </option>
+              <option value="INATIVO">
+                Inativo (fora da loja)
+              </option>
             </select>
+          </Field>
+
+          <Field label="Local no estoque">
+            <input
+              name="localEstoque"
+              type="text"
+              maxLength={60}
+              value={formValues.localEstoque}
+              onChange={(event) =>
+                updateField(
+                  "localEstoque",
+                  event.target.value
+                )
+              }
+              placeholder="Ex.: Arara 2, caixa B"
+            />
           </Field>
 
           <Field label="Peso (gramas)">
@@ -684,6 +707,21 @@ export function ProdutoForm({
             />
           </Field>
         </div>
+
+        <Field label="Medidas">
+          <textarea
+            name="medidas"
+            maxLength={300}
+            value={formValues.medidas}
+            onChange={(event) =>
+              updateField(
+                "medidas",
+                event.target.value
+              )
+            }
+            placeholder="Ex.: Busto 90 cm · Cintura 72 cm · Comprimento 105 cm"
+          />
+        </Field>
 
         <Field label="Avarias">
           <textarea

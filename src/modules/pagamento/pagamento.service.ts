@@ -8,6 +8,9 @@ import {
 import { CarrinhoService } from "@/modules/carrinho/carrinho.service";
 import { CheckoutSessaoRepository } from "./checkoutSessao.repository";
 
+/** Por quanto tempo as peças ficam reservadas enquanto o cliente paga. */
+export const RESERVA_CHECKOUT_MINUTOS = 30;
+
 const MENSAGEM_INDISPONIVEL =
   "Pagamento indisponível no momento. Tente novamente mais tarde.";
 
@@ -66,6 +69,22 @@ export class MercadoPagoService {
     frete,
     freteNome,
   }: CriarPreferenciaInput) {
+    await this.checkoutSessaoRepository.liberarExpiradas();
+
+    // Uma tentativa anterior deste mesmo cliente (voltou do Mercado Pago
+    // sem pagar) não pode prender as peças da nova tentativa.
+    const pendentesAnteriores =
+      await this.checkoutSessaoRepository.findPendentesDoUsuario(
+        usuarioId
+      );
+
+    for (const sessao of pendentesAnteriores) {
+      await this.checkoutSessaoRepository.encerrarPendente(
+        sessao.id,
+        "CANCELADA"
+      );
+    }
+
     const resumoCarrinho =
       await this.carrinhoService.obterResumo(
         usuarioId
@@ -95,15 +114,30 @@ export class MercadoPagoService {
     const config = obterConfig();
     const preferenceClient = new Preference(config);
 
+    const expiraEm = new Date(
+      Date.now() +
+        RESERVA_CHECKOUT_MINUTOS * 60 * 1000
+    );
+
     // A coluna mpPreferenceId é NOT NULL + UNIQUE, mas só sabemos o id
     // real da preferência depois de criá-la no Mercado Pago — nasce com
-    // um placeholder e é atualizada logo abaixo.
+    // um placeholder e é atualizada logo abaixo. As peças já ficam
+    // reservadas aqui (RESERVADO) até o pagamento ou o fim do prazo.
     const checkoutSessao =
-      await this.checkoutSessaoRepository.create({
+      await this.checkoutSessaoRepository.createComReserva({
         usuarioId,
         enderecoId,
         frete,
         mpPreferenceId: `pendente-${randomUUID()}`,
+        expiraEm,
+        itens: resumoCarrinho.itens.map(
+          (item) => ({
+            produtoId: item.produto.id,
+            nomeProduto: item.produto.nome,
+            quantidade: item.quantidade,
+            precoUnitario: item.precoUnitario,
+          })
+        ),
       });
 
     let resposta;
@@ -120,6 +154,13 @@ export class MercadoPagoService {
               currency_id: "BRL",
             })
           ),
+          // Depois do prazo da reserva o Mercado Pago não aceita mais o
+          // pagamento (inclusive PIX), e a peça volta para a loja.
+          expires: true,
+          expiration_date_to:
+            expiraEm.toISOString(),
+          date_of_expiration:
+            expiraEm.toISOString(),
           shipments: {
             cost: frete,
             mode: "not_specified",
@@ -145,10 +186,20 @@ export class MercadoPagoService {
         error
       );
 
+      await this.checkoutSessaoRepository.encerrarPendente(
+        checkoutSessao.id,
+        "CANCELADA"
+      );
+
       throw new Error(MENSAGEM_ERRO_MP);
     }
 
     if (!resposta.id || !resposta.init_point) {
+      await this.checkoutSessaoRepository.encerrarPendente(
+        checkoutSessao.id,
+        "CANCELADA"
+      );
+
       throw new Error(MENSAGEM_ERRO_MP);
     }
 

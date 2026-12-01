@@ -3,11 +3,11 @@
 import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
+import { MessageCircle, Truck } from "lucide-react";
 
-import type {
-  CondicaoProduto,
-  ProdutoDetalhePublico,
-} from "@/modules/produto/produto.types";
+import type { ProdutoDetalhePublico } from "@/modules/produto/produto.types";
+import { CONDICAO_LABEL } from "@/modules/produto/produto.labels";
+import { CONTATO_LOJA } from "@/lib/contatoLoja";
 import { adicionarAoCarrinho } from "@/modules/carrinho/actions";
 import { useImageCarousel } from "@/hooks/useImageCarousel";
 import { formatarPreco } from "@/lib/formatarPreco";
@@ -26,14 +26,16 @@ const statusLabel: Partial<
   VENDIDO: "Vendido",
 };
 
-const condicaoLabel: Record<
-  CondicaoProduto,
-  string
-> = {
-  NOVO: "Novo",
-  SEMINOVO: "Seminovo",
-  USADO: "Usado",
-};
+/** Mensagem pronta para o WhatsApp, já com a peça identificada. */
+function linkWhatsapp(produto: ProdutoDetalhePublico) {
+  const referencia = produto.referencia
+    ? ` (ref. ${produto.referencia})`
+    : "";
+
+  const texto = `Olá! Tenho interesse na peça "${produto.nome}"${referencia}, que vi no site.`;
+
+  return `${CONTATO_LOJA.whatsappHref}?text=${encodeURIComponent(texto)}`;
+}
 
 export function ProdutoDetalhe({
   produto,
@@ -147,7 +149,7 @@ export function ProdutoDetalhe({
             />
           ) : (
             <div className={styles.imagePlaceholder}>
-              <span>Sem imagem</span>
+              <span>Foto em breve</span>
             </div>
           )}
 
@@ -217,10 +219,22 @@ export function ProdutoDetalhe({
           {produto.nome}
         </h1>
 
-        {statusLabel[produto.status] && (
+        {statusLabel[produto.status] ? (
           <span className={styles.statusBadge}>
             {statusLabel[produto.status]}
           </span>
+        ) : (
+          disponivel && (
+            <span className={styles.disponibilidade}>
+              <span
+                className={styles.pontoDisponivel}
+                aria-hidden="true"
+              />
+              Disponível
+              {produto.estoque === 1 &&
+                " · Peça única"}
+            </span>
+          )
         )}
 
         <strong className={styles.preco}>
@@ -277,11 +291,29 @@ export function ProdutoDetalhe({
               <div>
                 <dt>Condição</dt>
                 <dd>
-                  {condicaoLabel[produto.condicao]}
+                  {CONDICAO_LABEL[produto.condicao]}
                 </dd>
               </div>
             )}
+
+            {produto.composicao && (
+              <div>
+                <dt>Composição</dt>
+                <dd>{produto.composicao}</dd>
+              </div>
+            )}
           </dl>
+        </div>
+
+        <div>
+          <h2 className={styles.secaoTitulo}>
+            Medidas
+          </h2>
+
+          <p className={styles.descricao}>
+            {produto.medidas ||
+              "Precisa das medidas da peça? Peça pelo WhatsApp que medimos para você."}
+          </p>
         </div>
 
         {produto.avarias && (
@@ -296,7 +328,7 @@ export function ProdutoDetalhe({
           </div>
         )}
 
-        {disponivel && (
+        {disponivel && produto.estoque > 1 && (
           <div className={styles.quantidade}>
             <button
               type="button"
@@ -369,6 +401,33 @@ export function ProdutoDetalhe({
                 : "Comprar agora"}
             </Button>
           )}
+        </div>
+
+        <a
+          className={styles.whatsapp}
+          href={linkWhatsapp(produto)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <MessageCircle size={18} strokeWidth={1.7} />
+          Tirar dúvidas pelo WhatsApp
+        </a>
+
+        <div className={styles.entrega}>
+          <Truck size={18} strokeWidth={1.6} />
+          <p>
+            Enviamos para todo o Brasil: o frete é
+            calculado pelo CEP no carrinho. Quer ver
+            a peça pessoalmente?{" "}
+            <Link href="/contato">
+              Agende uma visita
+            </Link>
+            . Veja também{" "}
+            <Link href="/ajuda/trocas-e-devolucoes">
+              trocas e devoluções
+            </Link>
+            .
+          </p>
         </div>
       </section>
     </div>

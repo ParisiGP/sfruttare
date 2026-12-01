@@ -69,11 +69,12 @@ export default function PerguntasFrequentesPage() {
 
       <h3>Como consulto medidas e tamanhos?</h3>
       <p>
-        O tamanho aparece na página de cada peça.
-        Como numeração pode variar entre marcas e
-        épocas, se precisar das medidas da peça
-        (busto, cintura, comprimento etc.), peça
-        pelo{" "}
+        O tamanho aparece na página de cada peça
+        e, quando já medimos, as medidas também.
+        Como numeração varia entre marcas e
+        épocas, se a peça ainda não tiver as
+        medidas (busto, cintura, comprimento
+        etc.), peça pelo{" "}
         <a
           href={CONTATO_LOJA.whatsappHref}
           target="_blank"

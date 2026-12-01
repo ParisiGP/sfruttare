@@ -8,6 +8,8 @@ export type ProdutoBalcaoResumo = {
   imagemUrl: string | null;
   status: "DISPONIVEL" | "RESERVADO";
   reservadoPara: string | null;
+  /** ISO: a peça está presa num pagamento online até este horário. */
+  pagamentoOnlineAte: string | null;
 };
 
 export type DescontoTipo = "VALOR" | "PERCENTUAL";

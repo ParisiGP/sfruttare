@@ -37,6 +37,10 @@ model Produto {
   condicao    CondicaoProduto?
   avarias     String?
   composicao  String?
+  medidas     String?   // texto livre exibido na loja: "Busto 90 cm · Comprimento 100 cm"
+
+  // Só admin: onde a peça está guardada (arara, caixa, prateleira).
+  localEstoque String?
 
   pesoGramas    Int?
   alturaCm      Int?
@@ -60,9 +64,13 @@ model Produto {
   carrinhoItens     CarrinhoItem[]
   vendasBalcaoItens VendaBalcaoItem[]
   reservas          Reserva[]
+  checkoutItens     CheckoutSessaoItem[]
 
   updatedAt   DateTime @updatedAt
   createdAt   DateTime @default(now())
+
+  // Catálogo público: sempre filtra por status (e ordena por data/preço).
+  @@index([status, createdAt])
 }
 
 enum ProdutoTipo {
@@ -74,6 +82,7 @@ enum ProdutoStatus {
   DISPONIVEL
   RESERVADO
   VENDIDO
+  INATIVO
 }
 
 enum CondicaoProduto {
@@ -206,9 +215,30 @@ model CheckoutSessao {
   endereco       Endereco @relation(fields: [enderecoId], references: [id])
   frete          Decimal  @db.Decimal(10,2)
   mpPreferenceId String   @unique
-  status         String   @default("PENDENTE") // PENDENTE | CONCLUIDA | REJEITADA
+  // PENDENTE | CONCLUIDA | REJEITADA | EXPIRADA | CANCELADA | PAGA_SEM_ESTOQUE
+  status         String   @default("PENDENTE")
   pedidoId       String?
+  // Até quando as peças ficam reservadas para este pagamento.
+  expiraEm       DateTime?
+  itens          CheckoutSessaoItem[]
   createdAt      DateTime @default(now())
+
+  // Liberação das reservas vencidas: busca PENDENTE com expiraEm < agora.
+  @@index([status, expiraEm])
+}
+
+// Retrato do que foi cobrado: o Pedido nasce daqui, não do carrinho.
+model CheckoutSessaoItem {
+  id               String         @id @default(cuid())
+  checkoutSessaoId String
+  checkoutSessao   CheckoutSessao @relation(fields: [checkoutSessaoId], references: [id], onDelete: Cascade)
+  produtoId        String
+  produto          Produto        @relation(fields: [produtoId], references: [id])
+  quantidade       Int
+  precoUnitario    Decimal        @db.Decimal(10,2)
+
+  @@index([checkoutSessaoId])
+  @@index([produtoId])
 }
 
 model VitrineAba {

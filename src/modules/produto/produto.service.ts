@@ -31,6 +31,10 @@ import type {
   ProdutoStatus,
   ProdutoVitrineResumo,
 } from "./produto.types";
+import {
+  tamanhoPublico,
+  toProdutoVitrineResumo,
+} from "./produtoVitrine";
 
 const TAMANHO_MINIMO_BUSCA = 2;
 
@@ -510,23 +514,7 @@ export class ProdutoService {
         limite
       );
 
-    return produtos.map((produto) => ({
-      id: produto.id,
-      nome: produto.nome,
-      slug: produto.slug,
-      referencia: produto.referencia ?? "",
-      preco: Number(produto.preco),
-      categoria: {
-        nome: produto.categoria.nome,
-      },
-      imagens: produto.imagens.map((imagem) => ({
-        id: imagem.id,
-        url: imagem.url,
-        zoom: imagem.zoom,
-        offsetX: imagem.offsetX,
-        offsetY: imagem.offsetY,
-      })),
-    }));
+    return produtos.map(toProdutoVitrineResumo);
   }
 
   async obterDetalhePublico(
@@ -537,7 +525,8 @@ export class ProdutoService {
         slug
       );
 
-    if (!produto) {
+    // Peça inativa não existe para a loja.
+    if (!produto || produto.status === "INATIVO") {
       return null;
     }
 
@@ -548,14 +537,17 @@ export class ProdutoService {
       descricao: produto.descricao ?? "",
       marca: produto.marca ?? "",
       cor: produto.cor ?? "",
-      tamanho: produto.tamanho ?? "",
+      tamanho: tamanhoPublico(produto.tamanho),
       referencia: produto.referencia ?? "",
       preco: Number(produto.preco),
       estoque: produto.estoque,
       status: produto.status,
       condicao: produto.condicao,
       avarias: produto.avarias ?? "",
+      composicao: produto.composicao ?? "",
+      medidas: produto.medidas ?? "",
       categoria: {
+        id: produto.categoria.id,
         nome: produto.categoria.nome,
       },
       imagens: produto.imagens.map((imagem) => ({
@@ -966,6 +958,8 @@ export class ProdutoService {
     condicao?: CondicaoProduto | null;
     avarias?: string | null;
     composicao?: string | null;
+    medidas?: string | null;
+    localEstoque?: string | null;
     pesoGramas?: number | null;
     alturaCm?: number | null;
     larguraCm?: number | null;
@@ -975,7 +969,7 @@ export class ProdutoService {
       nome: string;
     };
     tipo: "BRECHO" | "NA_ETIQUETA";
-    status: "DISPONIVEL" | "RESERVADO" | "VENDIDO";
+    status: ProdutoStatus;
     consignante?: string | null;
     percentualRepasse?: unknown;
     repassadoEm?: Date | null;
@@ -1006,6 +1000,8 @@ export class ProdutoService {
       condicao: produto.condicao ?? null,
       avarias: produto.avarias ?? "",
       composicao: produto.composicao ?? "",
+      medidas: produto.medidas ?? "",
+      localEstoque: produto.localEstoque ?? "",
       pesoGramas: produto.pesoGramas ?? null,
       alturaCm: produto.alturaCm ?? null,
       larguraCm: produto.larguraCm ?? null,

@@ -5,7 +5,9 @@ export type ProdutoTipo =
 export type ProdutoStatus =
   | "DISPONIVEL"
   | "RESERVADO"
-  | "VENDIDO";
+  | "VENDIDO"
+  /** Fora da loja e do balcão (peça guardada, emprestada, em conserto). */
+  | "INATIVO";
 
 export type CondicaoProduto =
   | "NOVO"
@@ -43,6 +45,9 @@ export type ProdutoAdminItem = {
   condicao: CondicaoProduto | null;
   avarias: string;
   composicao: string;
+  medidas: string;
+  /** Só admin: onde a peça está guardada. */
+  localEstoque: string;
   pesoGramas: number | null;
   alturaCm: number | null;
   larguraCm: number | null;
@@ -87,7 +92,10 @@ export type ProdutoDetalhePublico = {
   status: ProdutoStatus;
   condicao: CondicaoProduto | null;
   avarias: string;
+  composicao: string;
+  medidas: string;
   categoria: {
+    id: string;
     nome: string;
   };
   imagens: ProdutoImagemPublica[];
@@ -107,6 +115,10 @@ export type ProdutoVitrineResumo = {
   slug: string;
   referencia: string;
   preco: number;
+  tamanho: string;
+  condicao: CondicaoProduto | null;
+  /** Peça com uma unidade só (selo "Peça única"). */
+  pecaUnica: boolean;
   categoria: {
     nome: string;
   };

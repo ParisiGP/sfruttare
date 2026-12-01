@@ -59,6 +59,7 @@ export const ModelName = {
   Pedido: 'Pedido',
   PedidoItem: 'PedidoItem',
   CheckoutSessao: 'CheckoutSessao',
+  CheckoutSessaoItem: 'CheckoutSessaoItem',
   VitrineAba: 'VitrineAba',
   VitrineAbaProduto: 'VitrineAbaProduto',
   NewsletterInscricao: 'NewsletterInscricao',
@@ -114,6 +115,8 @@ export const ProdutoScalarFieldEnum = {
   condicao: 'condicao',
   avarias: 'avarias',
   composicao: 'composicao',
+  medidas: 'medidas',
+  localEstoque: 'localEstoque',
   pesoGramas: 'pesoGramas',
   alturaCm: 'alturaCm',
   larguraCm: 'larguraCm',
@@ -208,10 +211,22 @@ export const CheckoutSessaoScalarFieldEnum = {
   mpPreferenceId: 'mpPreferenceId',
   status: 'status',
   pedidoId: 'pedidoId',
+  expiraEm: 'expiraEm',
   createdAt: 'createdAt'
 } as const
 
 export type CheckoutSessaoScalarFieldEnum = (typeof CheckoutSessaoScalarFieldEnum)[keyof typeof CheckoutSessaoScalarFieldEnum]
+
+
+export const CheckoutSessaoItemScalarFieldEnum = {
+  id: 'id',
+  checkoutSessaoId: 'checkoutSessaoId',
+  produtoId: 'produtoId',
+  quantidade: 'quantidade',
+  precoUnitario: 'precoUnitario'
+} as const
+
+export type CheckoutSessaoItemScalarFieldEnum = (typeof CheckoutSessaoItemScalarFieldEnum)[keyof typeof CheckoutSessaoItemScalarFieldEnum]
 
 
 export const VitrineAbaScalarFieldEnum = {

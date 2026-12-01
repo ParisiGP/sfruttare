@@ -392,6 +392,7 @@ export const ModelName = {
   Pedido: 'Pedido',
   PedidoItem: 'PedidoItem',
   CheckoutSessao: 'CheckoutSessao',
+  CheckoutSessaoItem: 'CheckoutSessaoItem',
   VitrineAba: 'VitrineAba',
   VitrineAbaProduto: 'VitrineAbaProduto',
   NewsletterInscricao: 'NewsletterInscricao',
@@ -419,7 +420,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "categoria" | "produto" | "produtoImagem" | "usuario" | "endereco" | "pedido" | "pedidoItem" | "checkoutSessao" | "vitrineAba" | "vitrineAbaProduto" | "newsletterInscricao" | "carrinho" | "carrinhoItem" | "integracaoFrete" | "inspiracaoSemana" | "vendaBalcao" | "pagamentoBalcao" | "vendaBalcaoItem" | "devolucaoBalcao" | "reserva"
+    modelProps: "categoria" | "produto" | "produtoImagem" | "usuario" | "endereco" | "pedido" | "pedidoItem" | "checkoutSessao" | "checkoutSessaoItem" | "vitrineAba" | "vitrineAbaProduto" | "newsletterInscricao" | "carrinho" | "carrinhoItem" | "integracaoFrete" | "inspiracaoSemana" | "vendaBalcao" | "pagamentoBalcao" | "vendaBalcaoItem" | "devolucaoBalcao" | "reserva"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1012,6 +1013,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.CheckoutSessaoCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.CheckoutSessaoCountAggregateOutputType> | number
+        }
+      }
+    }
+    CheckoutSessaoItem: {
+      payload: Prisma.$CheckoutSessaoItemPayload<ExtArgs>
+      fields: Prisma.CheckoutSessaoItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CheckoutSessaoItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutSessaoItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CheckoutSessaoItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutSessaoItemPayload>
+        }
+        findFirst: {
+          args: Prisma.CheckoutSessaoItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutSessaoItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CheckoutSessaoItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutSessaoItemPayload>
+        }
+        findMany: {
+          args: Prisma.CheckoutSessaoItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutSessaoItemPayload>[]
+        }
+        create: {
+          args: Prisma.CheckoutSessaoItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutSessaoItemPayload>
+        }
+        createMany: {
+          args: Prisma.CheckoutSessaoItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CheckoutSessaoItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutSessaoItemPayload>[]
+        }
+        delete: {
+          args: Prisma.CheckoutSessaoItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutSessaoItemPayload>
+        }
+        update: {
+          args: Prisma.CheckoutSessaoItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutSessaoItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.CheckoutSessaoItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CheckoutSessaoItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CheckoutSessaoItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutSessaoItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.CheckoutSessaoItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CheckoutSessaoItemPayload>
+        }
+        aggregate: {
+          args: Prisma.CheckoutSessaoItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCheckoutSessaoItem>
+        }
+        groupBy: {
+          args: Prisma.CheckoutSessaoItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CheckoutSessaoItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CheckoutSessaoItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CheckoutSessaoItemCountAggregateOutputType> | number
         }
       }
     }
@@ -1967,6 +2042,8 @@ export const ProdutoScalarFieldEnum = {
   condicao: 'condicao',
   avarias: 'avarias',
   composicao: 'composicao',
+  medidas: 'medidas',
+  localEstoque: 'localEstoque',
   pesoGramas: 'pesoGramas',
   alturaCm: 'alturaCm',
   larguraCm: 'larguraCm',
@@ -2061,10 +2138,22 @@ export const CheckoutSessaoScalarFieldEnum = {
   mpPreferenceId: 'mpPreferenceId',
   status: 'status',
   pedidoId: 'pedidoId',
+  expiraEm: 'expiraEm',
   createdAt: 'createdAt'
 } as const
 
 export type CheckoutSessaoScalarFieldEnum = (typeof CheckoutSessaoScalarFieldEnum)[keyof typeof CheckoutSessaoScalarFieldEnum]
+
+
+export const CheckoutSessaoItemScalarFieldEnum = {
+  id: 'id',
+  checkoutSessaoId: 'checkoutSessaoId',
+  produtoId: 'produtoId',
+  quantidade: 'quantidade',
+  precoUnitario: 'precoUnitario'
+} as const
+
+export type CheckoutSessaoItemScalarFieldEnum = (typeof CheckoutSessaoItemScalarFieldEnum)[keyof typeof CheckoutSessaoItemScalarFieldEnum]
 
 
 export const VitrineAbaScalarFieldEnum = {
@@ -2513,6 +2602,7 @@ export type GlobalOmitConfig = {
   pedido?: Prisma.PedidoOmit
   pedidoItem?: Prisma.PedidoItemOmit
   checkoutSessao?: Prisma.CheckoutSessaoOmit
+  checkoutSessaoItem?: Prisma.CheckoutSessaoItemOmit
   vitrineAba?: Prisma.VitrineAbaOmit
   vitrineAbaProduto?: Prisma.VitrineAbaProdutoOmit
   newsletterInscricao?: Prisma.NewsletterInscricaoOmit

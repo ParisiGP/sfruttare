@@ -17,9 +17,84 @@ export type PedidoWriteData = {
   itens: PedidoItemWriteData[];
 };
 
+export type PedidoDeCheckoutWriteData =
+  PedidoWriteData & {
+    checkoutSessaoId: string;
+    /**
+     * Em que situação a peça pode estar para virar venda: `RESERVADO`
+     * quando a reserva desta sessão ainda vale; `DISPONIVEL` quando ela
+     * já tinha vencido e a peça voltou para a loja.
+     */
+    statusPermitidos: ("DISPONIVEL" | "RESERVADO")[];
+  };
+
+/** A peça foi vendida para outra pessoa antes deste pagamento chegar. */
+export class EstoqueEsgotadoError extends Error {
+  constructor(public produtoId: string) {
+    super(
+      `Peça ${produtoId} já não estava disponível ao confirmar o pagamento.`
+    );
+    this.name = "EstoqueEsgotadoError";
+  }
+}
+
 export class PedidoRepository {
-  async create(data: PedidoWriteData) {
+  /**
+   * Fecha a venda online numa transação só: baixa o estoque (a peça vira
+   * VENDIDO quando zera), cria o Pedido, conclui a CheckoutSessao e tira
+   * do carrinho só as peças compradas. Se qualquer peça já tiver sido
+   * vendida, nada é gravado e `EstoqueEsgotadoError` sobe.
+   */
+  async createAPartirDeCheckout(
+    data: PedidoDeCheckoutWriteData
+  ) {
     return prisma.$transaction(async (tx) => {
+      for (const item of data.itens) {
+        const baixa = await tx.produto.updateMany({
+          where: {
+            id: item.produtoId,
+            status: {
+              in: data.statusPermitidos,
+            },
+            estoque: {
+              gte: item.quantidade,
+            },
+          },
+          data: {
+            estoque: {
+              decrement: item.quantidade,
+            },
+          },
+        });
+
+        if (baixa.count === 0) {
+          throw new EstoqueEsgotadoError(
+            item.produtoId
+          );
+        }
+
+        await tx.produto.updateMany({
+          where: {
+            id: item.produtoId,
+          },
+          data: {
+            status: "DISPONIVEL",
+          },
+        });
+
+        await tx.produto.updateMany({
+          where: {
+            id: item.produtoId,
+            estoque: {
+              lte: 0,
+            },
+          },
+          data: {
+            status: "VENDIDO",
+          },
+        });
+      }
+
       const pedido = await tx.pedido.create({
         data: {
           usuarioId: data.usuarioId,
@@ -36,21 +111,30 @@ export class PedidoRepository {
             })),
           },
         },
-        include: this.includeRelations(),
       });
 
-      for (const item of data.itens) {
-        await tx.produto.update({
-          where: {
-            id: item.produtoId,
+      await tx.checkoutSessao.update({
+        where: {
+          id: data.checkoutSessaoId,
+        },
+        data: {
+          status: "CONCLUIDA",
+          pedidoId: pedido.id,
+        },
+      });
+
+      await tx.carrinhoItem.deleteMany({
+        where: {
+          carrinho: {
+            usuarioId: data.usuarioId,
           },
-          data: {
-            estoque: {
-              decrement: item.quantidade,
-            },
+          produtoId: {
+            in: data.itens.map(
+              (item) => item.produtoId
+            ),
           },
-        });
-      }
+        },
+      });
 
       return pedido;
     });

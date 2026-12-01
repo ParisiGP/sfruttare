@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { ConsignacaoRepository } from "@/modules/consignacao/consignacao.repository";
+import { wherePublicoVisivel } from "./produtoVitrine";
 import type {
   CondicaoProduto,
   ProdutoImagem,
@@ -22,6 +23,8 @@ export type ProdutoWriteData = {
   condicao?: CondicaoProduto;
   avarias?: string;
   composicao?: string;
+  medidas?: string;
+  localEstoque?: string;
   pesoGramas?: number;
   alturaCm?: number;
   larguraCm?: number;
@@ -338,7 +341,7 @@ export class ProdutoRepository {
   ) {
     return prisma.produto.findMany({
       where: {
-        status: "DISPONIVEL",
+        ...wherePublicoVisivel(),
         OR: [
           {
             nome: {

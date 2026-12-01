@@ -52,6 +52,7 @@ const produtoStatusLabels: Record<ProdutoStatus, string> =
     DISPONIVEL: "Disponível",
     RESERVADO: "Reservado",
     VENDIDO: "Vendido",
+    INATIVO: "Inativo",
   };
 
 const classeDoStatus: Record<StatusVisualLinha, string> =

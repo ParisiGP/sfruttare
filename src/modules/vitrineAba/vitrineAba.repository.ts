@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { wherePublicoVisivel } from "@/modules/produto/produtoVitrine";
 
 export type VitrineAbaWriteData = {
   nome: string;
@@ -33,9 +34,7 @@ export class VitrineAbaRepository {
       include: {
         produtos: {
           where: {
-            produto: {
-              status: "DISPONIVEL",
-            },
+            produto: wherePublicoVisivel(),
           },
           orderBy: {
             ordem: "asc",

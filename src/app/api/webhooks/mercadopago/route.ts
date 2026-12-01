@@ -1,26 +1,10 @@
 import type { NextRequest } from "next/server";
 import { WebhookSignatureValidator } from "mercadopago";
 
-import { MercadoPagoService } from "@/modules/pagamento/pagamento.service";
-import { CheckoutSessaoRepository } from "@/modules/pagamento/checkoutSessao.repository";
-import { mapearFormaPagamento } from "@/modules/pagamento/mapearFormaPagamento";
-import { PedidoService } from "@/modules/pedido/pedido.service";
+import { ConfirmacaoPagamentoService } from "@/modules/pagamento/confirmacaoPagamento.service";
 
-const mercadoPagoService =
-  new MercadoPagoService();
-
-const checkoutSessaoRepository =
-  new CheckoutSessaoRepository();
-
-const pedidoService =
-  new PedidoService();
-
-const STATUS_APROVADO = "approved";
-
-const STATUS_FINAIS_REJEITADOS = [
-  "rejected",
-  "cancelled",
-];
+const confirmacaoPagamentoService =
+  new ConfirmacaoPagamentoService();
 
 type NotificacaoMercadoPago = {
   type?: string;
@@ -83,77 +67,9 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const pagamento =
-      await mercadoPagoService.buscarPagamento(
-        notificacao.data.id
-      );
-
-    const checkoutSessaoId =
-      pagamento.external_reference;
-
-    if (!checkoutSessaoId) {
-      console.error(
-        "[webhook:mercadopago] Pagamento sem external_reference.",
-        notificacao.data.id
-      );
-
-      return new Response(null, { status: 200 });
-    }
-
-    const checkoutSessao =
-      await checkoutSessaoRepository.findById(
-        checkoutSessaoId
-      );
-
-    if (!checkoutSessao) {
-      console.error(
-        "[webhook:mercadopago] CheckoutSessao não encontrada.",
-        checkoutSessaoId
-      );
-
-      return new Response(null, { status: 200 });
-    }
-
-    // Idempotência: o Mercado Pago pode reenviar a mesma notificação
-    // mais de uma vez. Uma CheckoutSessao só é processada enquanto
-    // ainda está PENDENTE.
-    if (checkoutSessao.status !== "PENDENTE") {
-      return new Response(null, { status: 200 });
-    }
-
-    if (pagamento.status === STATUS_APROVADO) {
-      const formaPagamento =
-        mapearFormaPagamento(
-          pagamento.payment_method_id,
-          pagamento.payment_type_id
-        );
-
-      const pedido =
-        await pedidoService.criarPedidoAPartirDoCarrinho(
-          checkoutSessao.usuarioId,
-          checkoutSessao.enderecoId,
-          Number(checkoutSessao.frete),
-          formaPagamento
-        );
-
-      await checkoutSessaoRepository.updateStatus(
-        checkoutSessao.id,
-        "CONCLUIDA",
-        pedido.id
-      );
-    } else if (
-      pagamento.status &&
-      STATUS_FINAIS_REJEITADOS.includes(
-        pagamento.status
-      )
-    ) {
-      await checkoutSessaoRepository.updateStatus(
-        checkoutSessao.id,
-        "REJEITADA"
-      );
-    }
-    // Outros status (pending, in_process, authorized, in_mediation)
-    // ainda não são finais — nada a fazer até uma próxima notificação.
+    await confirmacaoPagamentoService.processar(
+      notificacao.data.id
+    );
 
     return new Response(null, { status: 200 });
   } catch (error) {

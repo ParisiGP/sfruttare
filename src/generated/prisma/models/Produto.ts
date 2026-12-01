@@ -66,6 +66,8 @@ export type ProdutoMinAggregateOutputType = {
   condicao: $Enums.CondicaoProduto | null
   avarias: string | null
   composicao: string | null
+  medidas: string | null
+  localEstoque: string | null
   pesoGramas: number | null
   alturaCm: number | null
   larguraCm: number | null
@@ -96,6 +98,8 @@ export type ProdutoMaxAggregateOutputType = {
   condicao: $Enums.CondicaoProduto | null
   avarias: string | null
   composicao: string | null
+  medidas: string | null
+  localEstoque: string | null
   pesoGramas: number | null
   alturaCm: number | null
   larguraCm: number | null
@@ -126,6 +130,8 @@ export type ProdutoCountAggregateOutputType = {
   condicao: number
   avarias: number
   composicao: number
+  medidas: number
+  localEstoque: number
   pesoGramas: number
   alturaCm: number
   larguraCm: number
@@ -182,6 +188,8 @@ export type ProdutoMinAggregateInputType = {
   condicao?: true
   avarias?: true
   composicao?: true
+  medidas?: true
+  localEstoque?: true
   pesoGramas?: true
   alturaCm?: true
   larguraCm?: true
@@ -212,6 +220,8 @@ export type ProdutoMaxAggregateInputType = {
   condicao?: true
   avarias?: true
   composicao?: true
+  medidas?: true
+  localEstoque?: true
   pesoGramas?: true
   alturaCm?: true
   larguraCm?: true
@@ -242,6 +252,8 @@ export type ProdutoCountAggregateInputType = {
   condicao?: true
   avarias?: true
   composicao?: true
+  medidas?: true
+  localEstoque?: true
   pesoGramas?: true
   alturaCm?: true
   larguraCm?: true
@@ -359,6 +371,8 @@ export type ProdutoGroupByOutputType = {
   condicao: $Enums.CondicaoProduto | null
   avarias: string | null
   composicao: string | null
+  medidas: string | null
+  localEstoque: string | null
   pesoGramas: number | null
   alturaCm: number | null
   larguraCm: number | null
@@ -412,6 +426,8 @@ export type ProdutoWhereInput = {
   condicao?: Prisma.EnumCondicaoProdutoNullableFilter<"Produto"> | $Enums.CondicaoProduto | null
   avarias?: Prisma.StringNullableFilter<"Produto"> | string | null
   composicao?: Prisma.StringNullableFilter<"Produto"> | string | null
+  medidas?: Prisma.StringNullableFilter<"Produto"> | string | null
+  localEstoque?: Prisma.StringNullableFilter<"Produto"> | string | null
   pesoGramas?: Prisma.IntNullableFilter<"Produto"> | number | null
   alturaCm?: Prisma.IntNullableFilter<"Produto"> | number | null
   larguraCm?: Prisma.IntNullableFilter<"Produto"> | number | null
@@ -431,6 +447,7 @@ export type ProdutoWhereInput = {
   carrinhoItens?: Prisma.CarrinhoItemListRelationFilter
   vendasBalcaoItens?: Prisma.VendaBalcaoItemListRelationFilter
   reservas?: Prisma.ReservaListRelationFilter
+  checkoutItens?: Prisma.CheckoutSessaoItemListRelationFilter
 }
 
 export type ProdutoOrderByWithRelationInput = {
@@ -449,6 +466,8 @@ export type ProdutoOrderByWithRelationInput = {
   condicao?: Prisma.SortOrderInput | Prisma.SortOrder
   avarias?: Prisma.SortOrderInput | Prisma.SortOrder
   composicao?: Prisma.SortOrderInput | Prisma.SortOrder
+  medidas?: Prisma.SortOrderInput | Prisma.SortOrder
+  localEstoque?: Prisma.SortOrderInput | Prisma.SortOrder
   pesoGramas?: Prisma.SortOrderInput | Prisma.SortOrder
   alturaCm?: Prisma.SortOrderInput | Prisma.SortOrder
   larguraCm?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -468,6 +487,7 @@ export type ProdutoOrderByWithRelationInput = {
   carrinhoItens?: Prisma.CarrinhoItemOrderByRelationAggregateInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemOrderByRelationAggregateInput
   reservas?: Prisma.ReservaOrderByRelationAggregateInput
+  checkoutItens?: Prisma.CheckoutSessaoItemOrderByRelationAggregateInput
 }
 
 export type ProdutoWhereUniqueInput = Prisma.AtLeast<{
@@ -489,6 +509,8 @@ export type ProdutoWhereUniqueInput = Prisma.AtLeast<{
   condicao?: Prisma.EnumCondicaoProdutoNullableFilter<"Produto"> | $Enums.CondicaoProduto | null
   avarias?: Prisma.StringNullableFilter<"Produto"> | string | null
   composicao?: Prisma.StringNullableFilter<"Produto"> | string | null
+  medidas?: Prisma.StringNullableFilter<"Produto"> | string | null
+  localEstoque?: Prisma.StringNullableFilter<"Produto"> | string | null
   pesoGramas?: Prisma.IntNullableFilter<"Produto"> | number | null
   alturaCm?: Prisma.IntNullableFilter<"Produto"> | number | null
   larguraCm?: Prisma.IntNullableFilter<"Produto"> | number | null
@@ -508,6 +530,7 @@ export type ProdutoWhereUniqueInput = Prisma.AtLeast<{
   carrinhoItens?: Prisma.CarrinhoItemListRelationFilter
   vendasBalcaoItens?: Prisma.VendaBalcaoItemListRelationFilter
   reservas?: Prisma.ReservaListRelationFilter
+  checkoutItens?: Prisma.CheckoutSessaoItemListRelationFilter
 }, "id" | "slug">
 
 export type ProdutoOrderByWithAggregationInput = {
@@ -526,6 +549,8 @@ export type ProdutoOrderByWithAggregationInput = {
   condicao?: Prisma.SortOrderInput | Prisma.SortOrder
   avarias?: Prisma.SortOrderInput | Prisma.SortOrder
   composicao?: Prisma.SortOrderInput | Prisma.SortOrder
+  medidas?: Prisma.SortOrderInput | Prisma.SortOrder
+  localEstoque?: Prisma.SortOrderInput | Prisma.SortOrder
   pesoGramas?: Prisma.SortOrderInput | Prisma.SortOrder
   alturaCm?: Prisma.SortOrderInput | Prisma.SortOrder
   larguraCm?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -564,6 +589,8 @@ export type ProdutoScalarWhereWithAggregatesInput = {
   condicao?: Prisma.EnumCondicaoProdutoNullableWithAggregatesFilter<"Produto"> | $Enums.CondicaoProduto | null
   avarias?: Prisma.StringNullableWithAggregatesFilter<"Produto"> | string | null
   composicao?: Prisma.StringNullableWithAggregatesFilter<"Produto"> | string | null
+  medidas?: Prisma.StringNullableWithAggregatesFilter<"Produto"> | string | null
+  localEstoque?: Prisma.StringNullableWithAggregatesFilter<"Produto"> | string | null
   pesoGramas?: Prisma.IntNullableWithAggregatesFilter<"Produto"> | number | null
   alturaCm?: Prisma.IntNullableWithAggregatesFilter<"Produto"> | number | null
   larguraCm?: Prisma.IntNullableWithAggregatesFilter<"Produto"> | number | null
@@ -594,6 +621,8 @@ export type ProdutoCreateInput = {
   condicao?: $Enums.CondicaoProduto | null
   avarias?: string | null
   composicao?: string | null
+  medidas?: string | null
+  localEstoque?: string | null
   pesoGramas?: number | null
   alturaCm?: number | null
   larguraCm?: number | null
@@ -612,6 +641,7 @@ export type ProdutoCreateInput = {
   carrinhoItens?: Prisma.CarrinhoItemCreateNestedManyWithoutProdutoInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemCreateNestedManyWithoutProdutoInput
   reservas?: Prisma.ReservaCreateNestedManyWithoutProdutoInput
+  checkoutItens?: Prisma.CheckoutSessaoItemCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoUncheckedCreateInput = {
@@ -630,6 +660,8 @@ export type ProdutoUncheckedCreateInput = {
   condicao?: $Enums.CondicaoProduto | null
   avarias?: string | null
   composicao?: string | null
+  medidas?: string | null
+  localEstoque?: string | null
   pesoGramas?: number | null
   alturaCm?: number | null
   larguraCm?: number | null
@@ -648,6 +680,7 @@ export type ProdutoUncheckedCreateInput = {
   carrinhoItens?: Prisma.CarrinhoItemUncheckedCreateNestedManyWithoutProdutoInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemUncheckedCreateNestedManyWithoutProdutoInput
   reservas?: Prisma.ReservaUncheckedCreateNestedManyWithoutProdutoInput
+  checkoutItens?: Prisma.CheckoutSessaoItemUncheckedCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoUpdateInput = {
@@ -666,6 +699,8 @@ export type ProdutoUpdateInput = {
   condicao?: Prisma.NullableEnumCondicaoProdutoFieldUpdateOperationsInput | $Enums.CondicaoProduto | null
   avarias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   composicao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medidas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  localEstoque?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pesoGramas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   alturaCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   larguraCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -684,6 +719,7 @@ export type ProdutoUpdateInput = {
   carrinhoItens?: Prisma.CarrinhoItemUpdateManyWithoutProdutoNestedInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemUpdateManyWithoutProdutoNestedInput
   reservas?: Prisma.ReservaUpdateManyWithoutProdutoNestedInput
+  checkoutItens?: Prisma.CheckoutSessaoItemUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoUncheckedUpdateInput = {
@@ -702,6 +738,8 @@ export type ProdutoUncheckedUpdateInput = {
   condicao?: Prisma.NullableEnumCondicaoProdutoFieldUpdateOperationsInput | $Enums.CondicaoProduto | null
   avarias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   composicao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medidas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  localEstoque?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pesoGramas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   alturaCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   larguraCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -720,6 +758,7 @@ export type ProdutoUncheckedUpdateInput = {
   carrinhoItens?: Prisma.CarrinhoItemUncheckedUpdateManyWithoutProdutoNestedInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemUncheckedUpdateManyWithoutProdutoNestedInput
   reservas?: Prisma.ReservaUncheckedUpdateManyWithoutProdutoNestedInput
+  checkoutItens?: Prisma.CheckoutSessaoItemUncheckedUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoCreateManyInput = {
@@ -738,6 +777,8 @@ export type ProdutoCreateManyInput = {
   condicao?: $Enums.CondicaoProduto | null
   avarias?: string | null
   composicao?: string | null
+  medidas?: string | null
+  localEstoque?: string | null
   pesoGramas?: number | null
   alturaCm?: number | null
   larguraCm?: number | null
@@ -768,6 +809,8 @@ export type ProdutoUpdateManyMutationInput = {
   condicao?: Prisma.NullableEnumCondicaoProdutoFieldUpdateOperationsInput | $Enums.CondicaoProduto | null
   avarias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   composicao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medidas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  localEstoque?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pesoGramas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   alturaCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   larguraCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -797,6 +840,8 @@ export type ProdutoUncheckedUpdateManyInput = {
   condicao?: Prisma.NullableEnumCondicaoProdutoFieldUpdateOperationsInput | $Enums.CondicaoProduto | null
   avarias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   composicao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medidas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  localEstoque?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pesoGramas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   alturaCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   larguraCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -837,6 +882,8 @@ export type ProdutoCountOrderByAggregateInput = {
   condicao?: Prisma.SortOrder
   avarias?: Prisma.SortOrder
   composicao?: Prisma.SortOrder
+  medidas?: Prisma.SortOrder
+  localEstoque?: Prisma.SortOrder
   pesoGramas?: Prisma.SortOrder
   alturaCm?: Prisma.SortOrder
   larguraCm?: Prisma.SortOrder
@@ -879,6 +926,8 @@ export type ProdutoMaxOrderByAggregateInput = {
   condicao?: Prisma.SortOrder
   avarias?: Prisma.SortOrder
   composicao?: Prisma.SortOrder
+  medidas?: Prisma.SortOrder
+  localEstoque?: Prisma.SortOrder
   pesoGramas?: Prisma.SortOrder
   alturaCm?: Prisma.SortOrder
   larguraCm?: Prisma.SortOrder
@@ -909,6 +958,8 @@ export type ProdutoMinOrderByAggregateInput = {
   condicao?: Prisma.SortOrder
   avarias?: Prisma.SortOrder
   composicao?: Prisma.SortOrder
+  medidas?: Prisma.SortOrder
+  localEstoque?: Prisma.SortOrder
   pesoGramas?: Prisma.SortOrder
   alturaCm?: Prisma.SortOrder
   larguraCm?: Prisma.SortOrder
@@ -1062,6 +1113,20 @@ export type ProdutoUpdateOneRequiredWithoutPedidoItensNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProdutoUpdateToOneWithWhereWithoutPedidoItensInput, Prisma.ProdutoUpdateWithoutPedidoItensInput>, Prisma.ProdutoUncheckedUpdateWithoutPedidoItensInput>
 }
 
+export type ProdutoCreateNestedOneWithoutCheckoutItensInput = {
+  create?: Prisma.XOR<Prisma.ProdutoCreateWithoutCheckoutItensInput, Prisma.ProdutoUncheckedCreateWithoutCheckoutItensInput>
+  connectOrCreate?: Prisma.ProdutoCreateOrConnectWithoutCheckoutItensInput
+  connect?: Prisma.ProdutoWhereUniqueInput
+}
+
+export type ProdutoUpdateOneRequiredWithoutCheckoutItensNestedInput = {
+  create?: Prisma.XOR<Prisma.ProdutoCreateWithoutCheckoutItensInput, Prisma.ProdutoUncheckedCreateWithoutCheckoutItensInput>
+  connectOrCreate?: Prisma.ProdutoCreateOrConnectWithoutCheckoutItensInput
+  upsert?: Prisma.ProdutoUpsertWithoutCheckoutItensInput
+  connect?: Prisma.ProdutoWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProdutoUpdateToOneWithWhereWithoutCheckoutItensInput, Prisma.ProdutoUpdateWithoutCheckoutItensInput>, Prisma.ProdutoUncheckedUpdateWithoutCheckoutItensInput>
+}
+
 export type ProdutoCreateNestedOneWithoutAbasInput = {
   create?: Prisma.XOR<Prisma.ProdutoCreateWithoutAbasInput, Prisma.ProdutoUncheckedCreateWithoutAbasInput>
   connectOrCreate?: Prisma.ProdutoCreateOrConnectWithoutAbasInput
@@ -1134,6 +1199,8 @@ export type ProdutoCreateWithoutCategoriaInput = {
   condicao?: $Enums.CondicaoProduto | null
   avarias?: string | null
   composicao?: string | null
+  medidas?: string | null
+  localEstoque?: string | null
   pesoGramas?: number | null
   alturaCm?: number | null
   larguraCm?: number | null
@@ -1151,6 +1218,7 @@ export type ProdutoCreateWithoutCategoriaInput = {
   carrinhoItens?: Prisma.CarrinhoItemCreateNestedManyWithoutProdutoInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemCreateNestedManyWithoutProdutoInput
   reservas?: Prisma.ReservaCreateNestedManyWithoutProdutoInput
+  checkoutItens?: Prisma.CheckoutSessaoItemCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoUncheckedCreateWithoutCategoriaInput = {
@@ -1169,6 +1237,8 @@ export type ProdutoUncheckedCreateWithoutCategoriaInput = {
   condicao?: $Enums.CondicaoProduto | null
   avarias?: string | null
   composicao?: string | null
+  medidas?: string | null
+  localEstoque?: string | null
   pesoGramas?: number | null
   alturaCm?: number | null
   larguraCm?: number | null
@@ -1186,6 +1256,7 @@ export type ProdutoUncheckedCreateWithoutCategoriaInput = {
   carrinhoItens?: Prisma.CarrinhoItemUncheckedCreateNestedManyWithoutProdutoInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemUncheckedCreateNestedManyWithoutProdutoInput
   reservas?: Prisma.ReservaUncheckedCreateNestedManyWithoutProdutoInput
+  checkoutItens?: Prisma.CheckoutSessaoItemUncheckedCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoCreateOrConnectWithoutCategoriaInput = {
@@ -1233,6 +1304,8 @@ export type ProdutoScalarWhereInput = {
   condicao?: Prisma.EnumCondicaoProdutoNullableFilter<"Produto"> | $Enums.CondicaoProduto | null
   avarias?: Prisma.StringNullableFilter<"Produto"> | string | null
   composicao?: Prisma.StringNullableFilter<"Produto"> | string | null
+  medidas?: Prisma.StringNullableFilter<"Produto"> | string | null
+  localEstoque?: Prisma.StringNullableFilter<"Produto"> | string | null
   pesoGramas?: Prisma.IntNullableFilter<"Produto"> | number | null
   alturaCm?: Prisma.IntNullableFilter<"Produto"> | number | null
   larguraCm?: Prisma.IntNullableFilter<"Produto"> | number | null
@@ -1263,6 +1336,8 @@ export type ProdutoCreateWithoutImagensInput = {
   condicao?: $Enums.CondicaoProduto | null
   avarias?: string | null
   composicao?: string | null
+  medidas?: string | null
+  localEstoque?: string | null
   pesoGramas?: number | null
   alturaCm?: number | null
   larguraCm?: number | null
@@ -1280,6 +1355,7 @@ export type ProdutoCreateWithoutImagensInput = {
   carrinhoItens?: Prisma.CarrinhoItemCreateNestedManyWithoutProdutoInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemCreateNestedManyWithoutProdutoInput
   reservas?: Prisma.ReservaCreateNestedManyWithoutProdutoInput
+  checkoutItens?: Prisma.CheckoutSessaoItemCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoUncheckedCreateWithoutImagensInput = {
@@ -1298,6 +1374,8 @@ export type ProdutoUncheckedCreateWithoutImagensInput = {
   condicao?: $Enums.CondicaoProduto | null
   avarias?: string | null
   composicao?: string | null
+  medidas?: string | null
+  localEstoque?: string | null
   pesoGramas?: number | null
   alturaCm?: number | null
   larguraCm?: number | null
@@ -1315,6 +1393,7 @@ export type ProdutoUncheckedCreateWithoutImagensInput = {
   carrinhoItens?: Prisma.CarrinhoItemUncheckedCreateNestedManyWithoutProdutoInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemUncheckedCreateNestedManyWithoutProdutoInput
   reservas?: Prisma.ReservaUncheckedCreateNestedManyWithoutProdutoInput
+  checkoutItens?: Prisma.CheckoutSessaoItemUncheckedCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoCreateOrConnectWithoutImagensInput = {
@@ -1349,6 +1428,8 @@ export type ProdutoUpdateWithoutImagensInput = {
   condicao?: Prisma.NullableEnumCondicaoProdutoFieldUpdateOperationsInput | $Enums.CondicaoProduto | null
   avarias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   composicao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medidas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  localEstoque?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pesoGramas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   alturaCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   larguraCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1366,6 +1447,7 @@ export type ProdutoUpdateWithoutImagensInput = {
   carrinhoItens?: Prisma.CarrinhoItemUpdateManyWithoutProdutoNestedInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemUpdateManyWithoutProdutoNestedInput
   reservas?: Prisma.ReservaUpdateManyWithoutProdutoNestedInput
+  checkoutItens?: Prisma.CheckoutSessaoItemUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoUncheckedUpdateWithoutImagensInput = {
@@ -1384,6 +1466,8 @@ export type ProdutoUncheckedUpdateWithoutImagensInput = {
   condicao?: Prisma.NullableEnumCondicaoProdutoFieldUpdateOperationsInput | $Enums.CondicaoProduto | null
   avarias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   composicao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medidas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  localEstoque?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pesoGramas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   alturaCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   larguraCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1401,6 +1485,7 @@ export type ProdutoUncheckedUpdateWithoutImagensInput = {
   carrinhoItens?: Prisma.CarrinhoItemUncheckedUpdateManyWithoutProdutoNestedInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemUncheckedUpdateManyWithoutProdutoNestedInput
   reservas?: Prisma.ReservaUncheckedUpdateManyWithoutProdutoNestedInput
+  checkoutItens?: Prisma.CheckoutSessaoItemUncheckedUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoCreateWithoutPedidoItensInput = {
@@ -1419,6 +1504,8 @@ export type ProdutoCreateWithoutPedidoItensInput = {
   condicao?: $Enums.CondicaoProduto | null
   avarias?: string | null
   composicao?: string | null
+  medidas?: string | null
+  localEstoque?: string | null
   pesoGramas?: number | null
   alturaCm?: number | null
   larguraCm?: number | null
@@ -1436,6 +1523,7 @@ export type ProdutoCreateWithoutPedidoItensInput = {
   carrinhoItens?: Prisma.CarrinhoItemCreateNestedManyWithoutProdutoInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemCreateNestedManyWithoutProdutoInput
   reservas?: Prisma.ReservaCreateNestedManyWithoutProdutoInput
+  checkoutItens?: Prisma.CheckoutSessaoItemCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoUncheckedCreateWithoutPedidoItensInput = {
@@ -1454,6 +1542,8 @@ export type ProdutoUncheckedCreateWithoutPedidoItensInput = {
   condicao?: $Enums.CondicaoProduto | null
   avarias?: string | null
   composicao?: string | null
+  medidas?: string | null
+  localEstoque?: string | null
   pesoGramas?: number | null
   alturaCm?: number | null
   larguraCm?: number | null
@@ -1471,6 +1561,7 @@ export type ProdutoUncheckedCreateWithoutPedidoItensInput = {
   carrinhoItens?: Prisma.CarrinhoItemUncheckedCreateNestedManyWithoutProdutoInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemUncheckedCreateNestedManyWithoutProdutoInput
   reservas?: Prisma.ReservaUncheckedCreateNestedManyWithoutProdutoInput
+  checkoutItens?: Prisma.CheckoutSessaoItemUncheckedCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoCreateOrConnectWithoutPedidoItensInput = {
@@ -1505,6 +1596,8 @@ export type ProdutoUpdateWithoutPedidoItensInput = {
   condicao?: Prisma.NullableEnumCondicaoProdutoFieldUpdateOperationsInput | $Enums.CondicaoProduto | null
   avarias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   composicao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medidas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  localEstoque?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pesoGramas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   alturaCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   larguraCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1522,6 +1615,7 @@ export type ProdutoUpdateWithoutPedidoItensInput = {
   carrinhoItens?: Prisma.CarrinhoItemUpdateManyWithoutProdutoNestedInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemUpdateManyWithoutProdutoNestedInput
   reservas?: Prisma.ReservaUpdateManyWithoutProdutoNestedInput
+  checkoutItens?: Prisma.CheckoutSessaoItemUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoUncheckedUpdateWithoutPedidoItensInput = {
@@ -1540,6 +1634,8 @@ export type ProdutoUncheckedUpdateWithoutPedidoItensInput = {
   condicao?: Prisma.NullableEnumCondicaoProdutoFieldUpdateOperationsInput | $Enums.CondicaoProduto | null
   avarias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   composicao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medidas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  localEstoque?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pesoGramas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   alturaCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   larguraCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1553,6 +1649,175 @@ export type ProdutoUncheckedUpdateWithoutPedidoItensInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   imagens?: Prisma.ProdutoImagemUncheckedUpdateManyWithoutProdutoNestedInput
+  abas?: Prisma.VitrineAbaProdutoUncheckedUpdateManyWithoutProdutoNestedInput
+  carrinhoItens?: Prisma.CarrinhoItemUncheckedUpdateManyWithoutProdutoNestedInput
+  vendasBalcaoItens?: Prisma.VendaBalcaoItemUncheckedUpdateManyWithoutProdutoNestedInput
+  reservas?: Prisma.ReservaUncheckedUpdateManyWithoutProdutoNestedInput
+  checkoutItens?: Prisma.CheckoutSessaoItemUncheckedUpdateManyWithoutProdutoNestedInput
+}
+
+export type ProdutoCreateWithoutCheckoutItensInput = {
+  id?: string
+  nome: string
+  slug: string
+  tamanho?: string | null
+  descricao?: string | null
+  cor?: string | null
+  referencia?: string | null
+  marca?: string | null
+  preco: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipo?: $Enums.ProdutoTipo
+  status?: $Enums.ProdutoStatus
+  estoque?: number
+  condicao?: $Enums.CondicaoProduto | null
+  avarias?: string | null
+  composicao?: string | null
+  medidas?: string | null
+  localEstoque?: string | null
+  pesoGramas?: number | null
+  alturaCm?: number | null
+  larguraCm?: number | null
+  comprimentoCm?: number | null
+  ordem?: number
+  consignante?: string | null
+  percentualRepasse?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  repassadoEm?: Date | string | null
+  valorRepassado?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  updatedAt?: Date | string
+  createdAt?: Date | string
+  categoria: Prisma.CategoriaCreateNestedOneWithoutProdutosInput
+  imagens?: Prisma.ProdutoImagemCreateNestedManyWithoutProdutoInput
+  pedidoItens?: Prisma.PedidoItemCreateNestedManyWithoutProdutoInput
+  abas?: Prisma.VitrineAbaProdutoCreateNestedManyWithoutProdutoInput
+  carrinhoItens?: Prisma.CarrinhoItemCreateNestedManyWithoutProdutoInput
+  vendasBalcaoItens?: Prisma.VendaBalcaoItemCreateNestedManyWithoutProdutoInput
+  reservas?: Prisma.ReservaCreateNestedManyWithoutProdutoInput
+}
+
+export type ProdutoUncheckedCreateWithoutCheckoutItensInput = {
+  id?: string
+  nome: string
+  slug: string
+  tamanho?: string | null
+  descricao?: string | null
+  cor?: string | null
+  referencia?: string | null
+  marca?: string | null
+  preco: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipo?: $Enums.ProdutoTipo
+  status?: $Enums.ProdutoStatus
+  estoque?: number
+  condicao?: $Enums.CondicaoProduto | null
+  avarias?: string | null
+  composicao?: string | null
+  medidas?: string | null
+  localEstoque?: string | null
+  pesoGramas?: number | null
+  alturaCm?: number | null
+  larguraCm?: number | null
+  comprimentoCm?: number | null
+  ordem?: number
+  consignante?: string | null
+  percentualRepasse?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  repassadoEm?: Date | string | null
+  valorRepassado?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  categoriaId: string
+  updatedAt?: Date | string
+  createdAt?: Date | string
+  imagens?: Prisma.ProdutoImagemUncheckedCreateNestedManyWithoutProdutoInput
+  pedidoItens?: Prisma.PedidoItemUncheckedCreateNestedManyWithoutProdutoInput
+  abas?: Prisma.VitrineAbaProdutoUncheckedCreateNestedManyWithoutProdutoInput
+  carrinhoItens?: Prisma.CarrinhoItemUncheckedCreateNestedManyWithoutProdutoInput
+  vendasBalcaoItens?: Prisma.VendaBalcaoItemUncheckedCreateNestedManyWithoutProdutoInput
+  reservas?: Prisma.ReservaUncheckedCreateNestedManyWithoutProdutoInput
+}
+
+export type ProdutoCreateOrConnectWithoutCheckoutItensInput = {
+  where: Prisma.ProdutoWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProdutoCreateWithoutCheckoutItensInput, Prisma.ProdutoUncheckedCreateWithoutCheckoutItensInput>
+}
+
+export type ProdutoUpsertWithoutCheckoutItensInput = {
+  update: Prisma.XOR<Prisma.ProdutoUpdateWithoutCheckoutItensInput, Prisma.ProdutoUncheckedUpdateWithoutCheckoutItensInput>
+  create: Prisma.XOR<Prisma.ProdutoCreateWithoutCheckoutItensInput, Prisma.ProdutoUncheckedCreateWithoutCheckoutItensInput>
+  where?: Prisma.ProdutoWhereInput
+}
+
+export type ProdutoUpdateToOneWithWhereWithoutCheckoutItensInput = {
+  where?: Prisma.ProdutoWhereInput
+  data: Prisma.XOR<Prisma.ProdutoUpdateWithoutCheckoutItensInput, Prisma.ProdutoUncheckedUpdateWithoutCheckoutItensInput>
+}
+
+export type ProdutoUpdateWithoutCheckoutItensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  tamanho?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  marca?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preco?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipo?: Prisma.EnumProdutoTipoFieldUpdateOperationsInput | $Enums.ProdutoTipo
+  status?: Prisma.EnumProdutoStatusFieldUpdateOperationsInput | $Enums.ProdutoStatus
+  estoque?: Prisma.IntFieldUpdateOperationsInput | number
+  condicao?: Prisma.NullableEnumCondicaoProdutoFieldUpdateOperationsInput | $Enums.CondicaoProduto | null
+  avarias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  composicao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medidas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  localEstoque?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pesoGramas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  alturaCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  larguraCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  comprimentoCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ordem?: Prisma.IntFieldUpdateOperationsInput | number
+  consignante?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  percentualRepasse?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  repassadoEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  valorRepassado?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  categoria?: Prisma.CategoriaUpdateOneRequiredWithoutProdutosNestedInput
+  imagens?: Prisma.ProdutoImagemUpdateManyWithoutProdutoNestedInput
+  pedidoItens?: Prisma.PedidoItemUpdateManyWithoutProdutoNestedInput
+  abas?: Prisma.VitrineAbaProdutoUpdateManyWithoutProdutoNestedInput
+  carrinhoItens?: Prisma.CarrinhoItemUpdateManyWithoutProdutoNestedInput
+  vendasBalcaoItens?: Prisma.VendaBalcaoItemUpdateManyWithoutProdutoNestedInput
+  reservas?: Prisma.ReservaUpdateManyWithoutProdutoNestedInput
+}
+
+export type ProdutoUncheckedUpdateWithoutCheckoutItensInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  tamanho?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descricao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  marca?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preco?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipo?: Prisma.EnumProdutoTipoFieldUpdateOperationsInput | $Enums.ProdutoTipo
+  status?: Prisma.EnumProdutoStatusFieldUpdateOperationsInput | $Enums.ProdutoStatus
+  estoque?: Prisma.IntFieldUpdateOperationsInput | number
+  condicao?: Prisma.NullableEnumCondicaoProdutoFieldUpdateOperationsInput | $Enums.CondicaoProduto | null
+  avarias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  composicao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medidas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  localEstoque?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pesoGramas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  alturaCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  larguraCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  comprimentoCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ordem?: Prisma.IntFieldUpdateOperationsInput | number
+  consignante?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  percentualRepasse?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  repassadoEm?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  valorRepassado?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  categoriaId?: Prisma.StringFieldUpdateOperationsInput | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  imagens?: Prisma.ProdutoImagemUncheckedUpdateManyWithoutProdutoNestedInput
+  pedidoItens?: Prisma.PedidoItemUncheckedUpdateManyWithoutProdutoNestedInput
   abas?: Prisma.VitrineAbaProdutoUncheckedUpdateManyWithoutProdutoNestedInput
   carrinhoItens?: Prisma.CarrinhoItemUncheckedUpdateManyWithoutProdutoNestedInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemUncheckedUpdateManyWithoutProdutoNestedInput
@@ -1575,6 +1840,8 @@ export type ProdutoCreateWithoutAbasInput = {
   condicao?: $Enums.CondicaoProduto | null
   avarias?: string | null
   composicao?: string | null
+  medidas?: string | null
+  localEstoque?: string | null
   pesoGramas?: number | null
   alturaCm?: number | null
   larguraCm?: number | null
@@ -1592,6 +1859,7 @@ export type ProdutoCreateWithoutAbasInput = {
   carrinhoItens?: Prisma.CarrinhoItemCreateNestedManyWithoutProdutoInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemCreateNestedManyWithoutProdutoInput
   reservas?: Prisma.ReservaCreateNestedManyWithoutProdutoInput
+  checkoutItens?: Prisma.CheckoutSessaoItemCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoUncheckedCreateWithoutAbasInput = {
@@ -1610,6 +1878,8 @@ export type ProdutoUncheckedCreateWithoutAbasInput = {
   condicao?: $Enums.CondicaoProduto | null
   avarias?: string | null
   composicao?: string | null
+  medidas?: string | null
+  localEstoque?: string | null
   pesoGramas?: number | null
   alturaCm?: number | null
   larguraCm?: number | null
@@ -1627,6 +1897,7 @@ export type ProdutoUncheckedCreateWithoutAbasInput = {
   carrinhoItens?: Prisma.CarrinhoItemUncheckedCreateNestedManyWithoutProdutoInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemUncheckedCreateNestedManyWithoutProdutoInput
   reservas?: Prisma.ReservaUncheckedCreateNestedManyWithoutProdutoInput
+  checkoutItens?: Prisma.CheckoutSessaoItemUncheckedCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoCreateOrConnectWithoutAbasInput = {
@@ -1661,6 +1932,8 @@ export type ProdutoUpdateWithoutAbasInput = {
   condicao?: Prisma.NullableEnumCondicaoProdutoFieldUpdateOperationsInput | $Enums.CondicaoProduto | null
   avarias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   composicao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medidas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  localEstoque?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pesoGramas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   alturaCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   larguraCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1678,6 +1951,7 @@ export type ProdutoUpdateWithoutAbasInput = {
   carrinhoItens?: Prisma.CarrinhoItemUpdateManyWithoutProdutoNestedInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemUpdateManyWithoutProdutoNestedInput
   reservas?: Prisma.ReservaUpdateManyWithoutProdutoNestedInput
+  checkoutItens?: Prisma.CheckoutSessaoItemUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoUncheckedUpdateWithoutAbasInput = {
@@ -1696,6 +1970,8 @@ export type ProdutoUncheckedUpdateWithoutAbasInput = {
   condicao?: Prisma.NullableEnumCondicaoProdutoFieldUpdateOperationsInput | $Enums.CondicaoProduto | null
   avarias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   composicao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medidas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  localEstoque?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pesoGramas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   alturaCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   larguraCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1713,6 +1989,7 @@ export type ProdutoUncheckedUpdateWithoutAbasInput = {
   carrinhoItens?: Prisma.CarrinhoItemUncheckedUpdateManyWithoutProdutoNestedInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemUncheckedUpdateManyWithoutProdutoNestedInput
   reservas?: Prisma.ReservaUncheckedUpdateManyWithoutProdutoNestedInput
+  checkoutItens?: Prisma.CheckoutSessaoItemUncheckedUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoCreateWithoutCarrinhoItensInput = {
@@ -1731,6 +2008,8 @@ export type ProdutoCreateWithoutCarrinhoItensInput = {
   condicao?: $Enums.CondicaoProduto | null
   avarias?: string | null
   composicao?: string | null
+  medidas?: string | null
+  localEstoque?: string | null
   pesoGramas?: number | null
   alturaCm?: number | null
   larguraCm?: number | null
@@ -1748,6 +2027,7 @@ export type ProdutoCreateWithoutCarrinhoItensInput = {
   abas?: Prisma.VitrineAbaProdutoCreateNestedManyWithoutProdutoInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemCreateNestedManyWithoutProdutoInput
   reservas?: Prisma.ReservaCreateNestedManyWithoutProdutoInput
+  checkoutItens?: Prisma.CheckoutSessaoItemCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoUncheckedCreateWithoutCarrinhoItensInput = {
@@ -1766,6 +2046,8 @@ export type ProdutoUncheckedCreateWithoutCarrinhoItensInput = {
   condicao?: $Enums.CondicaoProduto | null
   avarias?: string | null
   composicao?: string | null
+  medidas?: string | null
+  localEstoque?: string | null
   pesoGramas?: number | null
   alturaCm?: number | null
   larguraCm?: number | null
@@ -1783,6 +2065,7 @@ export type ProdutoUncheckedCreateWithoutCarrinhoItensInput = {
   abas?: Prisma.VitrineAbaProdutoUncheckedCreateNestedManyWithoutProdutoInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemUncheckedCreateNestedManyWithoutProdutoInput
   reservas?: Prisma.ReservaUncheckedCreateNestedManyWithoutProdutoInput
+  checkoutItens?: Prisma.CheckoutSessaoItemUncheckedCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoCreateOrConnectWithoutCarrinhoItensInput = {
@@ -1817,6 +2100,8 @@ export type ProdutoUpdateWithoutCarrinhoItensInput = {
   condicao?: Prisma.NullableEnumCondicaoProdutoFieldUpdateOperationsInput | $Enums.CondicaoProduto | null
   avarias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   composicao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medidas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  localEstoque?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pesoGramas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   alturaCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   larguraCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1834,6 +2119,7 @@ export type ProdutoUpdateWithoutCarrinhoItensInput = {
   abas?: Prisma.VitrineAbaProdutoUpdateManyWithoutProdutoNestedInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemUpdateManyWithoutProdutoNestedInput
   reservas?: Prisma.ReservaUpdateManyWithoutProdutoNestedInput
+  checkoutItens?: Prisma.CheckoutSessaoItemUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoUncheckedUpdateWithoutCarrinhoItensInput = {
@@ -1852,6 +2138,8 @@ export type ProdutoUncheckedUpdateWithoutCarrinhoItensInput = {
   condicao?: Prisma.NullableEnumCondicaoProdutoFieldUpdateOperationsInput | $Enums.CondicaoProduto | null
   avarias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   composicao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medidas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  localEstoque?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pesoGramas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   alturaCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   larguraCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1869,6 +2157,7 @@ export type ProdutoUncheckedUpdateWithoutCarrinhoItensInput = {
   abas?: Prisma.VitrineAbaProdutoUncheckedUpdateManyWithoutProdutoNestedInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemUncheckedUpdateManyWithoutProdutoNestedInput
   reservas?: Prisma.ReservaUncheckedUpdateManyWithoutProdutoNestedInput
+  checkoutItens?: Prisma.CheckoutSessaoItemUncheckedUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoCreateWithoutVendasBalcaoItensInput = {
@@ -1887,6 +2176,8 @@ export type ProdutoCreateWithoutVendasBalcaoItensInput = {
   condicao?: $Enums.CondicaoProduto | null
   avarias?: string | null
   composicao?: string | null
+  medidas?: string | null
+  localEstoque?: string | null
   pesoGramas?: number | null
   alturaCm?: number | null
   larguraCm?: number | null
@@ -1904,6 +2195,7 @@ export type ProdutoCreateWithoutVendasBalcaoItensInput = {
   abas?: Prisma.VitrineAbaProdutoCreateNestedManyWithoutProdutoInput
   carrinhoItens?: Prisma.CarrinhoItemCreateNestedManyWithoutProdutoInput
   reservas?: Prisma.ReservaCreateNestedManyWithoutProdutoInput
+  checkoutItens?: Prisma.CheckoutSessaoItemCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoUncheckedCreateWithoutVendasBalcaoItensInput = {
@@ -1922,6 +2214,8 @@ export type ProdutoUncheckedCreateWithoutVendasBalcaoItensInput = {
   condicao?: $Enums.CondicaoProduto | null
   avarias?: string | null
   composicao?: string | null
+  medidas?: string | null
+  localEstoque?: string | null
   pesoGramas?: number | null
   alturaCm?: number | null
   larguraCm?: number | null
@@ -1939,6 +2233,7 @@ export type ProdutoUncheckedCreateWithoutVendasBalcaoItensInput = {
   abas?: Prisma.VitrineAbaProdutoUncheckedCreateNestedManyWithoutProdutoInput
   carrinhoItens?: Prisma.CarrinhoItemUncheckedCreateNestedManyWithoutProdutoInput
   reservas?: Prisma.ReservaUncheckedCreateNestedManyWithoutProdutoInput
+  checkoutItens?: Prisma.CheckoutSessaoItemUncheckedCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoCreateOrConnectWithoutVendasBalcaoItensInput = {
@@ -1973,6 +2268,8 @@ export type ProdutoUpdateWithoutVendasBalcaoItensInput = {
   condicao?: Prisma.NullableEnumCondicaoProdutoFieldUpdateOperationsInput | $Enums.CondicaoProduto | null
   avarias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   composicao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medidas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  localEstoque?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pesoGramas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   alturaCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   larguraCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1990,6 +2287,7 @@ export type ProdutoUpdateWithoutVendasBalcaoItensInput = {
   abas?: Prisma.VitrineAbaProdutoUpdateManyWithoutProdutoNestedInput
   carrinhoItens?: Prisma.CarrinhoItemUpdateManyWithoutProdutoNestedInput
   reservas?: Prisma.ReservaUpdateManyWithoutProdutoNestedInput
+  checkoutItens?: Prisma.CheckoutSessaoItemUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoUncheckedUpdateWithoutVendasBalcaoItensInput = {
@@ -2008,6 +2306,8 @@ export type ProdutoUncheckedUpdateWithoutVendasBalcaoItensInput = {
   condicao?: Prisma.NullableEnumCondicaoProdutoFieldUpdateOperationsInput | $Enums.CondicaoProduto | null
   avarias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   composicao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medidas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  localEstoque?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pesoGramas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   alturaCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   larguraCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2025,6 +2325,7 @@ export type ProdutoUncheckedUpdateWithoutVendasBalcaoItensInput = {
   abas?: Prisma.VitrineAbaProdutoUncheckedUpdateManyWithoutProdutoNestedInput
   carrinhoItens?: Prisma.CarrinhoItemUncheckedUpdateManyWithoutProdutoNestedInput
   reservas?: Prisma.ReservaUncheckedUpdateManyWithoutProdutoNestedInput
+  checkoutItens?: Prisma.CheckoutSessaoItemUncheckedUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoCreateWithoutReservasInput = {
@@ -2043,6 +2344,8 @@ export type ProdutoCreateWithoutReservasInput = {
   condicao?: $Enums.CondicaoProduto | null
   avarias?: string | null
   composicao?: string | null
+  medidas?: string | null
+  localEstoque?: string | null
   pesoGramas?: number | null
   alturaCm?: number | null
   larguraCm?: number | null
@@ -2060,6 +2363,7 @@ export type ProdutoCreateWithoutReservasInput = {
   abas?: Prisma.VitrineAbaProdutoCreateNestedManyWithoutProdutoInput
   carrinhoItens?: Prisma.CarrinhoItemCreateNestedManyWithoutProdutoInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemCreateNestedManyWithoutProdutoInput
+  checkoutItens?: Prisma.CheckoutSessaoItemCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoUncheckedCreateWithoutReservasInput = {
@@ -2078,6 +2382,8 @@ export type ProdutoUncheckedCreateWithoutReservasInput = {
   condicao?: $Enums.CondicaoProduto | null
   avarias?: string | null
   composicao?: string | null
+  medidas?: string | null
+  localEstoque?: string | null
   pesoGramas?: number | null
   alturaCm?: number | null
   larguraCm?: number | null
@@ -2095,6 +2401,7 @@ export type ProdutoUncheckedCreateWithoutReservasInput = {
   abas?: Prisma.VitrineAbaProdutoUncheckedCreateNestedManyWithoutProdutoInput
   carrinhoItens?: Prisma.CarrinhoItemUncheckedCreateNestedManyWithoutProdutoInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemUncheckedCreateNestedManyWithoutProdutoInput
+  checkoutItens?: Prisma.CheckoutSessaoItemUncheckedCreateNestedManyWithoutProdutoInput
 }
 
 export type ProdutoCreateOrConnectWithoutReservasInput = {
@@ -2129,6 +2436,8 @@ export type ProdutoUpdateWithoutReservasInput = {
   condicao?: Prisma.NullableEnumCondicaoProdutoFieldUpdateOperationsInput | $Enums.CondicaoProduto | null
   avarias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   composicao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medidas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  localEstoque?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pesoGramas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   alturaCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   larguraCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2146,6 +2455,7 @@ export type ProdutoUpdateWithoutReservasInput = {
   abas?: Prisma.VitrineAbaProdutoUpdateManyWithoutProdutoNestedInput
   carrinhoItens?: Prisma.CarrinhoItemUpdateManyWithoutProdutoNestedInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemUpdateManyWithoutProdutoNestedInput
+  checkoutItens?: Prisma.CheckoutSessaoItemUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoUncheckedUpdateWithoutReservasInput = {
@@ -2164,6 +2474,8 @@ export type ProdutoUncheckedUpdateWithoutReservasInput = {
   condicao?: Prisma.NullableEnumCondicaoProdutoFieldUpdateOperationsInput | $Enums.CondicaoProduto | null
   avarias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   composicao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medidas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  localEstoque?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pesoGramas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   alturaCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   larguraCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2181,6 +2493,7 @@ export type ProdutoUncheckedUpdateWithoutReservasInput = {
   abas?: Prisma.VitrineAbaProdutoUncheckedUpdateManyWithoutProdutoNestedInput
   carrinhoItens?: Prisma.CarrinhoItemUncheckedUpdateManyWithoutProdutoNestedInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemUncheckedUpdateManyWithoutProdutoNestedInput
+  checkoutItens?: Prisma.CheckoutSessaoItemUncheckedUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoCreateManyCategoriaInput = {
@@ -2199,6 +2512,8 @@ export type ProdutoCreateManyCategoriaInput = {
   condicao?: $Enums.CondicaoProduto | null
   avarias?: string | null
   composicao?: string | null
+  medidas?: string | null
+  localEstoque?: string | null
   pesoGramas?: number | null
   alturaCm?: number | null
   larguraCm?: number | null
@@ -2228,6 +2543,8 @@ export type ProdutoUpdateWithoutCategoriaInput = {
   condicao?: Prisma.NullableEnumCondicaoProdutoFieldUpdateOperationsInput | $Enums.CondicaoProduto | null
   avarias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   composicao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medidas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  localEstoque?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pesoGramas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   alturaCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   larguraCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2245,6 +2562,7 @@ export type ProdutoUpdateWithoutCategoriaInput = {
   carrinhoItens?: Prisma.CarrinhoItemUpdateManyWithoutProdutoNestedInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemUpdateManyWithoutProdutoNestedInput
   reservas?: Prisma.ReservaUpdateManyWithoutProdutoNestedInput
+  checkoutItens?: Prisma.CheckoutSessaoItemUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoUncheckedUpdateWithoutCategoriaInput = {
@@ -2263,6 +2581,8 @@ export type ProdutoUncheckedUpdateWithoutCategoriaInput = {
   condicao?: Prisma.NullableEnumCondicaoProdutoFieldUpdateOperationsInput | $Enums.CondicaoProduto | null
   avarias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   composicao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medidas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  localEstoque?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pesoGramas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   alturaCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   larguraCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2280,6 +2600,7 @@ export type ProdutoUncheckedUpdateWithoutCategoriaInput = {
   carrinhoItens?: Prisma.CarrinhoItemUncheckedUpdateManyWithoutProdutoNestedInput
   vendasBalcaoItens?: Prisma.VendaBalcaoItemUncheckedUpdateManyWithoutProdutoNestedInput
   reservas?: Prisma.ReservaUncheckedUpdateManyWithoutProdutoNestedInput
+  checkoutItens?: Prisma.CheckoutSessaoItemUncheckedUpdateManyWithoutProdutoNestedInput
 }
 
 export type ProdutoUncheckedUpdateManyWithoutCategoriaInput = {
@@ -2298,6 +2619,8 @@ export type ProdutoUncheckedUpdateManyWithoutCategoriaInput = {
   condicao?: Prisma.NullableEnumCondicaoProdutoFieldUpdateOperationsInput | $Enums.CondicaoProduto | null
   avarias?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   composicao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  medidas?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  localEstoque?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   pesoGramas?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   alturaCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   larguraCm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2323,6 +2646,7 @@ export type ProdutoCountOutputType = {
   carrinhoItens: number
   vendasBalcaoItens: number
   reservas: number
+  checkoutItens: number
 }
 
 export type ProdutoCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2332,6 +2656,7 @@ export type ProdutoCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   carrinhoItens?: boolean | ProdutoCountOutputTypeCountCarrinhoItensArgs
   vendasBalcaoItens?: boolean | ProdutoCountOutputTypeCountVendasBalcaoItensArgs
   reservas?: boolean | ProdutoCountOutputTypeCountReservasArgs
+  checkoutItens?: boolean | ProdutoCountOutputTypeCountCheckoutItensArgs
 }
 
 /**
@@ -2386,6 +2711,13 @@ export type ProdutoCountOutputTypeCountReservasArgs<ExtArgs extends runtime.Type
   where?: Prisma.ReservaWhereInput
 }
 
+/**
+ * ProdutoCountOutputType without action
+ */
+export type ProdutoCountOutputTypeCountCheckoutItensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CheckoutSessaoItemWhereInput
+}
+
 
 export type ProdutoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2403,6 +2735,8 @@ export type ProdutoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   condicao?: boolean
   avarias?: boolean
   composicao?: boolean
+  medidas?: boolean
+  localEstoque?: boolean
   pesoGramas?: boolean
   alturaCm?: boolean
   larguraCm?: boolean
@@ -2422,6 +2756,7 @@ export type ProdutoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   carrinhoItens?: boolean | Prisma.Produto$carrinhoItensArgs<ExtArgs>
   vendasBalcaoItens?: boolean | Prisma.Produto$vendasBalcaoItensArgs<ExtArgs>
   reservas?: boolean | Prisma.Produto$reservasArgs<ExtArgs>
+  checkoutItens?: boolean | Prisma.Produto$checkoutItensArgs<ExtArgs>
   _count?: boolean | Prisma.ProdutoCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["produto"]>
 
@@ -2441,6 +2776,8 @@ export type ProdutoSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   condicao?: boolean
   avarias?: boolean
   composicao?: boolean
+  medidas?: boolean
+  localEstoque?: boolean
   pesoGramas?: boolean
   alturaCm?: boolean
   larguraCm?: boolean
@@ -2472,6 +2809,8 @@ export type ProdutoSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   condicao?: boolean
   avarias?: boolean
   composicao?: boolean
+  medidas?: boolean
+  localEstoque?: boolean
   pesoGramas?: boolean
   alturaCm?: boolean
   larguraCm?: boolean
@@ -2503,6 +2842,8 @@ export type ProdutoSelectScalar = {
   condicao?: boolean
   avarias?: boolean
   composicao?: boolean
+  medidas?: boolean
+  localEstoque?: boolean
   pesoGramas?: boolean
   alturaCm?: boolean
   larguraCm?: boolean
@@ -2517,7 +2858,7 @@ export type ProdutoSelectScalar = {
   createdAt?: boolean
 }
 
-export type ProdutoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nome" | "slug" | "tamanho" | "descricao" | "cor" | "referencia" | "marca" | "preco" | "tipo" | "status" | "estoque" | "condicao" | "avarias" | "composicao" | "pesoGramas" | "alturaCm" | "larguraCm" | "comprimentoCm" | "ordem" | "consignante" | "percentualRepasse" | "repassadoEm" | "valorRepassado" | "categoriaId" | "updatedAt" | "createdAt", ExtArgs["result"]["produto"]>
+export type ProdutoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nome" | "slug" | "tamanho" | "descricao" | "cor" | "referencia" | "marca" | "preco" | "tipo" | "status" | "estoque" | "condicao" | "avarias" | "composicao" | "medidas" | "localEstoque" | "pesoGramas" | "alturaCm" | "larguraCm" | "comprimentoCm" | "ordem" | "consignante" | "percentualRepasse" | "repassadoEm" | "valorRepassado" | "categoriaId" | "updatedAt" | "createdAt", ExtArgs["result"]["produto"]>
 export type ProdutoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   categoria?: boolean | Prisma.CategoriaDefaultArgs<ExtArgs>
   imagens?: boolean | Prisma.Produto$imagensArgs<ExtArgs>
@@ -2526,6 +2867,7 @@ export type ProdutoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   carrinhoItens?: boolean | Prisma.Produto$carrinhoItensArgs<ExtArgs>
   vendasBalcaoItens?: boolean | Prisma.Produto$vendasBalcaoItensArgs<ExtArgs>
   reservas?: boolean | Prisma.Produto$reservasArgs<ExtArgs>
+  checkoutItens?: boolean | Prisma.Produto$checkoutItensArgs<ExtArgs>
   _count?: boolean | Prisma.ProdutoCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProdutoIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2545,6 +2887,7 @@ export type $ProdutoPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     carrinhoItens: Prisma.$CarrinhoItemPayload<ExtArgs>[]
     vendasBalcaoItens: Prisma.$VendaBalcaoItemPayload<ExtArgs>[]
     reservas: Prisma.$ReservaPayload<ExtArgs>[]
+    checkoutItens: Prisma.$CheckoutSessaoItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2562,6 +2905,8 @@ export type $ProdutoPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     condicao: $Enums.CondicaoProduto | null
     avarias: string | null
     composicao: string | null
+    medidas: string | null
+    localEstoque: string | null
     pesoGramas: number | null
     alturaCm: number | null
     larguraCm: number | null
@@ -2975,6 +3320,7 @@ export interface Prisma__ProdutoClient<T, Null = never, ExtArgs extends runtime.
   carrinhoItens<T extends Prisma.Produto$carrinhoItensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Produto$carrinhoItensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CarrinhoItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   vendasBalcaoItens<T extends Prisma.Produto$vendasBalcaoItensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Produto$vendasBalcaoItensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VendaBalcaoItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reservas<T extends Prisma.Produto$reservasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Produto$reservasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReservaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  checkoutItens<T extends Prisma.Produto$checkoutItensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Produto$checkoutItensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CheckoutSessaoItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3019,6 +3365,8 @@ export interface ProdutoFieldRefs {
   readonly condicao: Prisma.FieldRef<"Produto", 'CondicaoProduto'>
   readonly avarias: Prisma.FieldRef<"Produto", 'String'>
   readonly composicao: Prisma.FieldRef<"Produto", 'String'>
+  readonly medidas: Prisma.FieldRef<"Produto", 'String'>
+  readonly localEstoque: Prisma.FieldRef<"Produto", 'String'>
   readonly pesoGramas: Prisma.FieldRef<"Produto", 'Int'>
   readonly alturaCm: Prisma.FieldRef<"Produto", 'Int'>
   readonly larguraCm: Prisma.FieldRef<"Produto", 'Int'>
@@ -3573,6 +3921,30 @@ export type Produto$reservasArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.ReservaScalarFieldEnum | Prisma.ReservaScalarFieldEnum[]
+}
+
+/**
+ * Produto.checkoutItens
+ */
+export type Produto$checkoutItensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CheckoutSessaoItem
+   */
+  select?: Prisma.CheckoutSessaoItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CheckoutSessaoItem
+   */
+  omit?: Prisma.CheckoutSessaoItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CheckoutSessaoItemInclude<ExtArgs> | null
+  where?: Prisma.CheckoutSessaoItemWhereInput
+  orderBy?: Prisma.CheckoutSessaoItemOrderByWithRelationInput | Prisma.CheckoutSessaoItemOrderByWithRelationInput[]
+  cursor?: Prisma.CheckoutSessaoItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CheckoutSessaoItemScalarFieldEnum | Prisma.CheckoutSessaoItemScalarFieldEnum[]
 }
 
 /**

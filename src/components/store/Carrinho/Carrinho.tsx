@@ -143,7 +143,7 @@ export function Carrinho({
                       styles.itemImagemPlaceholder
                     }
                   >
-                    <span>Sem imagem</span>
+                    <span>Foto em breve</span>
                   </div>
                 )}
               </div>

@@ -1,4 +1,5 @@
 import { ProdutoRepository } from "@/modules/produto/produto.repository";
+import { CheckoutSessaoRepository } from "@/modules/pagamento/checkoutSessao.repository";
 
 import { CarrinhoRepository } from "./carrinho.repository";
 import {
@@ -20,7 +21,9 @@ export class CarrinhoService {
     private carrinhoRepository =
       new CarrinhoRepository(),
     private produtoRepository =
-      new ProdutoRepository()
+      new ProdutoRepository(),
+    private checkoutSessaoRepository =
+      new CheckoutSessaoRepository()
   ) { }
 
   async obterResumo(
@@ -35,6 +38,17 @@ export class CarrinhoService {
       return carrinhoVazio;
     }
 
+    // Peça reservada para o próprio cliente (ele saiu do pagamento sem
+    // concluir) continua disponível para ele tentar de novo.
+    const reservadasParaMim =
+      carrinho.itens.some(
+        (item) => item.produto.status === "RESERVADO"
+      )
+        ? await this.checkoutSessaoRepository.findProdutoIdsReservadosPeloUsuario(
+            usuarioId
+          )
+        : new Set<string>();
+
     const itens = carrinho.itens.map((item) => {
       const precoUnitario =
         Number(item.produto.preco);
@@ -43,7 +57,9 @@ export class CarrinhoService {
         precoUnitario * item.quantidade;
 
       const disponivel =
-        item.produto.status === "DISPONIVEL" &&
+        (item.produto.status === "DISPONIVEL" ||
+          (item.produto.status === "RESERVADO" &&
+            reservadasParaMim.has(item.produto.id))) &&
         item.quantidade <= item.produto.estoque;
 
       const imagemPrincipal =

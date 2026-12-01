@@ -58,6 +58,11 @@ export type PedidoItem = Prisma.PedidoItemModel
  */
 export type CheckoutSessao = Prisma.CheckoutSessaoModel
 /**
+ * Model CheckoutSessaoItem
+ * 
+ */
+export type CheckoutSessaoItem = Prisma.CheckoutSessaoItemModel
+/**
  * Model VitrineAba
  * 
  */

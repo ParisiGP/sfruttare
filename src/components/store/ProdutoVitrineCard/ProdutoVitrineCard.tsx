@@ -3,10 +3,12 @@
 import Link from "next/link";
 
 import type { ProdutoVitrineResumo } from "@/modules/produto/produto.types";
+import { CONDICAO_LABEL } from "@/modules/produto/produto.labels";
 import { useImageCarousel } from "@/hooks/useImageCarousel";
 import { formatarPreco } from "@/lib/formatarPreco";
 
 import styles from "./ProdutoVitrineCard.module.css";
+
 
 type ProdutoVitrineCardProps = {
   produto: ProdutoVitrineResumo;
@@ -118,7 +120,7 @@ export function ProdutoVitrineCard({
           </div>
         ) : (
           <div className={styles.imagePlaceholder}>
-            <span>Sem imagem</span>
+            <span>Foto em breve</span>
           </div>
         )}
 
@@ -129,9 +131,30 @@ export function ProdutoVitrineCard({
 
           <h3 className={styles.nome}>{produto.nome}</h3>
 
-          <strong className={styles.preco}>
-            {precoFormatado}
-          </strong>
+          {(produto.tamanho || produto.condicao) && (
+            <span className={styles.atributos}>
+              {[
+                produto.tamanho &&
+                  `Tam. ${produto.tamanho}`,
+                produto.condicao &&
+                  CONDICAO_LABEL[produto.condicao],
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </span>
+          )}
+
+          <div className={styles.rodape}>
+            <strong className={styles.preco}>
+              {precoFormatado}
+            </strong>
+
+            {produto.pecaUnica && (
+              <span className={styles.seloUnica}>
+                Peça única
+              </span>
+            )}
+          </div>
         </div>
       </article>
     </Link>

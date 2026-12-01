@@ -19,7 +19,8 @@ type ProdutoParaBalcao = {
  * por aqui, pra o carrinho receber a mesma coisa nos dois caminhos.
  */
 export function paraProdutoBalcaoResumo(
-  produto: ProdutoParaBalcao
+  produto: ProdutoParaBalcao,
+  pagamentoOnlineAte: Date | null = null
 ): ProdutoBalcaoResumo {
   return {
     id: produto.id,
@@ -34,5 +35,7 @@ export function paraProdutoBalcaoResumo(
       | "RESERVADO",
     reservadoPara:
       produto.reservas?.[0]?.nomeCliente ?? null,
+    pagamentoOnlineAte:
+      pagamentoOnlineAte?.toISOString() ?? null,
   };
 }

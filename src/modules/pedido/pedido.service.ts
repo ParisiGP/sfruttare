@@ -1,5 +1,3 @@
-import { CarrinhoService } from "@/modules/carrinho/carrinho.service";
-
 import { PedidoRepository } from "./pedido.repository";
 import { criarPedidoSchema } from "./pedido.schema";
 import type {
@@ -7,81 +5,71 @@ import type {
   PedidoStatus,
 } from "./pedido.types";
 
+export type CheckoutSessaoParaPedido = {
+  id: string;
+  status: string;
+  usuarioId: string;
+  enderecoId: string;
+  frete: unknown;
+  itens: {
+    produtoId: string;
+    quantidade: number;
+    precoUnitario: unknown;
+  }[];
+};
+
 export class PedidoService {
   constructor(
     private pedidoRepository =
-      new PedidoRepository(),
-    private carrinhoService =
-      new CarrinhoService()
+      new PedidoRepository()
   ) { }
 
   /**
-   * Cria o Pedido a partir do carrinho atual do usuário e esvazia o
-   * carrinho em seguida. Chamado pelo handler do webhook do Mercado
-   * Pago (src/app/api/webhooks/mercadopago/route.ts) depois que o
-   * pagamento é confirmado como aprovado. Nunca deve ser chamado antes
-   * disso — o Pedido já nasce com status "PAGO".
+   * Cria o Pedido a partir do que foi cobrado na CheckoutSessao (nunca do
+   * carrinho atual, que o cliente pode ter mudado durante o pagamento).
+   * Chamado só pela confirmação do pagamento aprovado — o Pedido já nasce
+   * com status "PAGO". Lança `EstoqueEsgotadoError` se alguma peça já
+   * tiver sido vendida para outra pessoa.
    */
-  async criarPedidoAPartirDoCarrinho(
-    usuarioId: string,
-    enderecoId: string,
-    frete: number,
+  async criarPedidoDoCheckout(
+    sessao: CheckoutSessaoParaPedido,
     formaPagamento?: string
   ) {
     const dadosValidados =
       criarPedidoSchema.parse({
-        enderecoId,
-        frete,
+        enderecoId: sessao.enderecoId,
+        frete: Number(sessao.frete),
       });
 
-    const resumoCarrinho =
-      await this.carrinhoService.obterResumo(
-        usuarioId
-      );
+    const itens = sessao.itens.map((item) => ({
+      produtoId: item.produtoId,
+      quantidade: item.quantidade,
+      precoUnitario: Number(item.precoUnitario),
+    }));
 
-    if (resumoCarrinho.itens.length === 0) {
-      throw new Error(
-        "O carrinho está vazio."
-      );
-    }
+    const subtotal = itens.reduce(
+      (soma, item) =>
+        soma +
+        item.precoUnitario * item.quantidade,
+      0
+    );
 
-    const possuiItemIndisponivel =
-      resumoCarrinho.itens.some(
-        (item) => !item.disponivel
-      );
-
-    if (possuiItemIndisponivel) {
-      throw new Error(
-        "Existem itens indisponíveis no carrinho. Revise antes de continuar."
-      );
-    }
-
-    const total =
-      resumoCarrinho.subtotal +
-      dadosValidados.frete;
-
-    const pedido =
-      await this.pedidoRepository.create({
-        usuarioId,
+    return this.pedidoRepository.createAPartirDeCheckout(
+      {
+        checkoutSessaoId: sessao.id,
+        statusPermitidos:
+          sessao.status === "PENDENTE"
+            ? ["RESERVADO"]
+            : ["DISPONIVEL"],
+        usuarioId: sessao.usuarioId,
         enderecoId: dadosValidados.enderecoId,
         status: "PAGO",
         frete: dadosValidados.frete,
-        total,
+        total: subtotal + dadosValidados.frete,
         formaPagamento,
-        itens: resumoCarrinho.itens.map(
-          (item) => ({
-            produtoId: item.produto.id,
-            quantidade: item.quantidade,
-            precoUnitario: item.precoUnitario,
-          })
-        ),
-      });
-
-    await this.carrinhoService.esvaziarCarrinho(
-      usuarioId
+        itens,
+      }
     );
-
-    return pedido;
   }
 
   async listarPedidos(
