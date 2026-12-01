@@ -1,13 +1,15 @@
 import { Camera } from "lucide-react";
 
 import { Ornamento } from "@/components/store/Ornamento/Ornamento";
+import { LinkButton } from "@/components/ui/LinkButton/LinkButton";
+import { CONTATO_LOJA } from "@/lib/contatoLoja";
 
 import styles from "./NossoInstagram.module.css";
 
-const INSTAGRAM_URL = "https://www.instagram.com/sfruttare/";
-
-const placeholders = [1, 2, 3, 4, 5];
-
+/**
+ * Chamada para o Instagram. Os quadrados de foto provisórios saíram:
+ * quando houver fotos reais, a grade volta a ser montada aqui.
+ */
 export function NossoInstagram() {
   return (
     <section className={styles.instagram}>
@@ -22,29 +24,19 @@ export function NossoInstagram() {
           height={18}
         />
 
-        <a
-          href={INSTAGRAM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles.handle}
-        >
-          <Camera size={16} strokeWidth={1.6} />
-          @sfruttare
-        </a>
+        <p className={styles.texto}>
+          Novidades do acervo, peças recém-chegadas
+          e os dias de atendimento presencial.
+        </p>
       </div>
 
-      <div className={styles.grid}>
-        {placeholders.map((item) => (
-          <a
-            key={item}
-            href={INSTAGRAM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.tile}
-            aria-label="Ver no Instagram"
-          />
-        ))}
-      </div>
+      <LinkButton
+        href={CONTATO_LOJA.instagramHref}
+        externo
+      >
+        <Camera size={18} strokeWidth={1.6} />
+        Seguir {CONTATO_LOJA.instagram}
+      </LinkButton>
     </section>
   );
 }

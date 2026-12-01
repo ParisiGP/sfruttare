@@ -22,9 +22,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sfruttare Brecho",
+  title: {
+    default:
+      "Sfruttare Brechó | Moda com Curadoria em São Paulo",
+    template: "%s | Sfruttare Brechó",
+  },
   description:
-    "Brecho premium de peças únicas, moda consciente e estilo vintage sofisticado.",
+    "Brechó com curadoria no Jardim Japão, Zona Norte de São Paulo: roupas femininas, bolsas, sapatos e acessórios novos e seminovos, com envio para todo o Brasil.",
 };
 
 export default async function RootLayout({

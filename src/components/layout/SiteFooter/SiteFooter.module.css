@@ -50,6 +50,14 @@
   color: var(--color-primary);
 }
 
+.local {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  font-size: 14px;
+}
+
 .columnTitle {
   margin: 0 0 4px;
   color: var(--color-text);

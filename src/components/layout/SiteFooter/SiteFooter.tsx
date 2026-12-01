@@ -3,9 +3,10 @@
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { Phone, Mail, Camera } from "lucide-react";
+import { Phone, Mail, Camera, MapPin } from "lucide-react";
 
 import { Ornamento } from "@/components/store/Ornamento/Ornamento";
+import { CONTATO_LOJA } from "@/lib/contatoLoja";
 
 import styles from "./SiteFooter.module.css";
 
@@ -93,24 +94,33 @@ export function SiteFooter() {
             Contato
           </p>
 
-          <a href="tel:+5511999999999">
+          <a
+            href={CONTATO_LOJA.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <Phone size={15} strokeWidth={1.6} />
-            (11) 99999-9999
+            {CONTATO_LOJA.telefone}
           </a>
 
-          <a href="mailto:contato@sfruttare.com.br">
+          <a href={CONTATO_LOJA.emailHref}>
             <Mail size={15} strokeWidth={1.6} />
-            contato@sfruttare.com.br
+            {CONTATO_LOJA.email}
           </a>
 
           <a
-            href="https://www.instagram.com/sfruttare/"
+            href={CONTATO_LOJA.instagramHref}
             target="_blank"
             rel="noopener noreferrer"
           >
             <Camera size={15} strokeWidth={1.6} />
-            @sfruttare
+            {CONTATO_LOJA.instagram}
           </a>
+
+          <span className={styles.local}>
+            <MapPin size={15} strokeWidth={1.6} />
+            {CONTATO_LOJA.bairro}, São Paulo
+          </span>
         </div>
       </div>
 
