@@ -57,6 +57,20 @@ body:has([data-sticky-na-janela]) {
 html {
   min-height: 100%;
   background: var(--color-background);
+  /* Sem o quadro azul que o celular desenha ao tocar em link/botão. */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/*
+ * No lugar do azul, um retorno discreto no toque: o elemento clareia por
+ * um instante. Só em telas de toque (no computador já existe o hover).
+ */
+@media (hover: none) {
+  a:active,
+  button:active:not(:disabled),
+  [role="button"]:active {
+    opacity: 0.72;
+  }
 }
 
 body {
